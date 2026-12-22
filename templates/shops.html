@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Shop reports{% endblock %}
+{% block style %}
+<style>
+  .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .shops { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+  .shop { margin: 0; }
+  .shop h2 { margin-bottom: 10px; font-size: 17px; overflow-wrap: anywhere; }
+  .share { font-size: 32px; line-height: 1.2; font-weight: 640; }
+  .share small { font-size: 14px; font-weight: 400; color: var(--soft); }
+  .meter { height: 10px; border-radius: 4px; background: var(--raised); margin: 10px 0 16px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: #338ced; border-radius: 0 4px 4px 0; }
+  dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 0 0 12px; }
+  dt { color: var(--soft); }
+  dd { margin: 0; text-align: right; }
+</style>
+{% endblock %}
+{% block content %}
+{% set kind = doc_types[doc_type] %}
+{% set noun = "bills" if doc_type == "invoice" else "documents" %}
+<div class="top">
+  <div>
+    <h1>Shop reports</h1>
+    <p>One report for each {{ kind.group }}: how many {{ kind.plural|lower }} were right when they arrived, and the usual mistake. A document you had to correct still counts as a mistake.</p>
+  </div>
+</div>
+<nav class="kinds" aria-label="Kind of document">
+  {% for value, other in doc_types.items() %}
+  <a class="button {{ '' if value == doc_type else 'plain' }}" href="{{ url_for('shops_page', type=value) }}" {% if value == doc_type %}aria-current="page"{% endif %}>{{ other.plural }} ({{ counts[value] }})</a>
+  {% endfor %}
+</nav>
+{% if reports %}
+<div class="shops">
+  {% for report in reports %}
+  <section class="card shop">
+    <h2>{{ report.shop or (kind.group|capitalize ~ " not found") }}</h2>
+    <div class="share">{{ (report.share * 100)|round|int }}% <small>{{ report.good }} of {{ report.bills }} {{ noun }} good</small></div>
+    <div class="meter" aria-hidden="true"><i style="width: {{ (report.share * 100)|round(1) }}%"></i></div>
+    <dl>
+      <dt>Usual mistake</dt><dd>{% if report.usual %}{{ report.usual[0] }}, {{ report.usual[1] }} time{{ "" if report.usual[1] == 1 else "s" }}{% else %}None{% endif %}</dd>
+      {% if doc_type == "invoice" %}<dt>Accepted amount</dt><dd>{{ report.amount|string|rupees }}</dd>{% endif %}
+    </dl>
+    {% if report.bills < 3 %}<p class="soft">Too few {{ noun }} to judge fairly.</p>{% endif %}
+    {% if report.shop %}<a href="{{ url_for('bills_page', search=report.shop, type=doc_type) }}">See its {{ noun }}</a>{% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card empty"><h2>No {{ kind.plural|lower }} yet</h2><p>A report appears here after you upload {{ kind.plural|lower }}.</p>
+  <a class="button" href="{{ url_for('upload_page') }}">Upload bills</a></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Live track{% endblock %}
+{% block style %}
+<style>
+  .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+  .row { display: flex; gap: 10px; }
+  .row .button { white-space: nowrap; }
+  .track { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .stop { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-height: 190px; opacity: .5; transition: opacity .3s, border-color .3s; }
+  .stop.now { opacity: 1; border-color: var(--blue-text); }
+  .stop.done { opacity: 1; }
+  .stop h2 { display: flex; align-items: center; gap: 9px; margin-bottom: 4px; }
+  .stop h2 i { width: 24px; height: 24px; border-radius: 50%; background: var(--raised); font: 600 13px/24px system-ui, sans-serif; text-align: center; flex: none; }
+  .stop.now h2 i { background: var(--blue); }
+  .stop.done h2 i { background: var(--good-wash); color: var(--good-text); }
+  .stop > p { margin: 0 0 12px; color: var(--soft); font-size: 14px; }
+  .stop ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 14px; overflow-wrap: anywhere; }
+  .stop li small { display: block; color: var(--soft); font-size: 12.5px; }
+  .stop li.bad { color: var(--bad-text); }
+  .stop li.skip { color: var(--soft); }
+  #end { font-size: 17px; }
+  @media (max-width: 1050px) { .track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .track, .pick { grid-template-columns: minmax(0, 1fr); } .stop { min-height: 0; } }
+</style>
+{% endblock %}
+{% block content %}
+<div class="top">
+  <div>
+    <h1>Live track</h1>
+    <p>Watch one document go through every step. The results are real. Only the showing is slowed down, so you can follow it.</p>
+  </div>
+</div>
+
+<section class="card pick">
+  {% if samples %}
+  <div>
+    <label for="sample">Practice with a sample document (nothing is saved)</label>
+    <div class="row">
+      <select id="sample">
+        {% for row in samples %}<option value="{{ row.file_name }}">{{ row.file_name }}: {{ row.reason or "nothing wrong" }}</option>{% endfor %}
+      </select>
+      <button class="button" id="practice">Start</button>
+    </div>
+  </div>
+  {% endif %}
+  <div>
+    <label for="file">Or use your own PDF document (it is saved, like a normal upload)</label>
+    <div class="row">
+      <input type="file" id="file" accept="application/pdf,.pdf">
+      <button class="button plain" id="real">Upload</button>
+    </div>
+  </div>
+</section>
+
+<ol class="track">
+  {% for name, text in [("Read", "Find the details in the PDF"), ("Rewrite", "Put them in one standard style"), ("Check", "Run the checks"), ("Decide", "Save it, or put it aside")] %}
+  <li class="stop"><h2><i>{{ loop.index }}</i>{{ name }}</h2><p>{{ text }}</p><ul></ul></li>
+  {% endfor %}
+</ol>
+<section class="card" id="end" role="status" hidden></section>
+
+<script>
+  const stops = [...document.querySelectorAll(".stop")];
+  const end = document.getElementById("end");
+  const buttons = document.querySelectorAll(".pick button");
+  const slow = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = ms => new Promise(done => setTimeout(done, slow ? ms : 0));
+
+  function line(stop, text, small, className) {
+    const li = document.createElement("li");
+    li.textContent = text;
+    if (small) li.append(Object.assign(document.createElement("small"), { textContent: small }));
+    if (className) li.className = className;
+    stop.querySelector("ul").append(li);
+  }
+
+  function finish(message, link) {
+    end.replaceChildren(message);
+    if (link) end.append(" ", Object.assign(document.createElement("a"), { href: link, textContent: "Open it" }));
+    end.hidden = false;
+  }
+
+  async function play(result) {
+    const good = result.status === "VALID";
+    const mark = { pass: "✓ ", fail: "✕ ", skip: "– " };
+    const lines = [
+      [[result.kind, "Kind of document"], ...result.details.map(d => d.before ? [d.before, d.label] : ["Not found", d.label, "skip"])],
+      result.details.filter(d => d.before).map(d => d.after ? [d.after, d.label] : ["Not valid", d.label, "bad"]),
+      result.checks.map(c => [mark[c.result] + c.name, c.problem || (c.result === "skip" ? "Not checked" : ""), { fail: "bad", skip: "skip" }[c.result]]),
+      [[good ? "✓ Good" : "! Needs review", good ? "Every check is fine" : "A person must look at it", good ? "" : "bad"]],
+    ];
+    for (const [index, stop] of stops.entries()) {
+      stop.classList.add("now");
+      await wait(500);
+      if (!lines[index].length) line(stop, "Nothing to rewrite", "", "skip");
+      for (const parts of lines[index]) { line(stop, ...parts); await wait(index === 2 ? 170 : 260); }
+      stop.classList.replace("now", "done");
+      stop.querySelector("i").textContent = "✓";
+    }
+    finish(`${result.file_name}: ${good ? "good" : "put aside for a person"}. The real work took ${result.seconds} seconds.`
+      + (result.link ? "" : " This was practice, so nothing was saved."), result.link);
+  }
+
+  async function start(name, value) {
+    buttons.forEach(button => button.disabled = true);
+    end.hidden = true;
+    stops.forEach((stop, index) => {
+      stop.className = "stop";
+      stop.querySelector("i").textContent = index + 1;
+      stop.querySelector("ul").replaceChildren();
+    });
+    const form = new FormData();
+    form.append(name, value);
+    try {
+      const reply = await fetch("{{ url_for('live_one') }}", { method: "POST", body: form });
+      const result = await reply.json();
+      if (result.error) finish(result.error); else await play(result);
+    } catch {
+      finish("Could not get an answer from the server. Is app.py still running?");
+    }
+    buttons.forEach(button => button.disabled = false);
+  }
+
+  document.getElementById("practice")?.addEventListener("click", () => start("sample", document.getElementById("sample").value));
+  document.getElementById("real").addEventListener("click", () => {
+    const file = document.getElementById("file").files[0];
+    if (file) start("bill", file); else finish("Choose a PDF document first.");
+  });
+</script>
+{% endblock %}

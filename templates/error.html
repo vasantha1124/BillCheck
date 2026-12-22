@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong{% endblock %}
+{% block content %}
+<div class="card empty">
+  <h1>That didn’t work</h1>
+  <p>{{ message }}</p>
+  <a class="button" href="{{ url_for('dashboard') }}">Go to the overview</a>
+</div>
+{% endblock %}

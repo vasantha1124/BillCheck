@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "parts.html" import tag with context %}
+{% block title %}Review {{ bill.file_name }}{% endblock %}
+{% block style %}
+<style>
+  .desk { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .paper img { display: block; width: 100%; background: #fff; border-radius: 6px; margin-bottom: 12px; }
+  .paper h2 { display: flex; justify-content: space-between; gap: 12px; }
+  .paper h2 a { font-size: 14px; font-weight: 400; }
+  .problems { margin: 0 0 18px; padding-left: 20px; }
+  .fields { display: grid; gap: 12px; margin-bottom: 18px; }
+  .fields .look input { border-color: var(--bad); background: var(--bad-wash); }
+  .fields .look label { color: var(--bad-text); }
+  .message { border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; background: var(--warn-wash); color: var(--warn-text); }
+  .fixed { border-color: #1d5a30; }
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  summary { cursor: pointer; color: var(--blue-text); }
+  details form { margin-top: 14px; }
+  @media (max-width: 1050px) { .desk { grid-template-columns: minmax(0, 1fr); } }
+</style>
+{% endblock %}
+{% block content %}
+{% set open = bill.status == "NEEDS_REVIEW" %}
+<div class="top">
+  <div>
+    <h1>{{ bill.file_name }}</h1>
+    <p>{{ tag(bill.status) }} &nbsp;{{ doc_types[type_of(bill)].label }} · {{ waiting }} other document{{ "" if waiting == 1 else "s" }} waiting</p>
+  </div>
+  {% if next_bill %}<a class="button {{ 'plain' if open }}" href="{{ url_for('desk_bill_page', document_id=next_bill.document_id) }}">{{ "Skip to another document" if open else "Next document" }}</a>
+  {% else %}<a class="button plain" href="{{ url_for('desk_page') }}">Back to the desk</a>{% endif %}
+</div>
+
+<div class="desk">
+  <section class="card paper">
+    <h2>The document <a href="{{ url_for('bill_file', document_id=bill.document_id) }}" target="_blank">Open the PDF</a></h2>
+    {% for number in range(pages) %}
+    <img src="{{ url_for('desk_picture', document_id=bill.document_id, page_number=number) }}" alt="Page {{ number + 1 }} of {{ bill.file_name }}">
+    {% else %}
+    <p class="soft">This PDF is damaged, so there is no picture to show.</p>
+    {% endfor %}
+    {% if open and pages %}<p class="soft">Red boxes show the lines to look at. A missing detail has no box, because it is not on the document.</p>{% endif %}
+  </section>
+
+  <div>
+    {% if open %}
+    <section class="card">
+      {% if message %}<div class="message" role="status">{{ message }}</div>{% endif %}
+      <h2>What is wrong</h2>
+      <ul class="problems">{% for check in problems_of(bill) %}<li>{{ check.problem }}</li>{% endfor %}</ul>
+      <form method="post" action="{{ url_for('desk_check_again', document_id=bill.document_id) }}">
+        <div class="fields">
+          {% for name, label, kind, required in schema %}
+          <div class="{{ 'look' if name in wrong }}">
+            <label for="{{ name }}">{{ label }}{% if name in wrong %}: please look at this{% elif not required %} (optional){% endif %}</label>
+            <input id="{{ name }}" name="{{ name }}" value="{{ boxes[name] }}" maxlength="200" autocomplete="off"
+              placeholder="{{ {'date': 'For example 5 March 2026', 'amount': 'For example 1200.00', 'email': 'For example name@example.com', 'phone': 'For example 98480 22338'}.get(kind, 'Not found on the document') }}">
+          </div>
+          {% endfor %}
+          <div>
+            <label for="note">How do you know the correct value?</label>
+            <input id="note" name="note" value="{{ note }}" required maxlength="500" placeholder="For example: called the shop">
+          </div>
+        </div>
+        <button class="button">Check again</button>
+      </form>
+    </section>
+    <section class="card">
+      <details>
+        <summary>Nothing to correct? Approve or reject it as it is</summary>
+        <form method="post" action="{{ url_for('decide', document_id=bill.document_id) }}">
+          <label for="reason">Reason for your decision</label>
+          <input id="reason" name="note" required maxlength="500" placeholder="For example: this is a real large order">
+          <div class="choices">
+            <button class="button" name="choice" value="APPROVED">Approve</button>
+            <button class="button plain" name="choice" value="REJECTED">Reject</button>
+          </div>
+        </form>
+      </details>
+    </section>
+    {% else %}
+    <section class="card {{ 'fixed' if bill.status == 'VALID' }}">
+      <h2>{{ "Corrected, checked again, and saved as good" if bill.status == "VALID" and bill.corrections else "This document is finished" }}</h2>
+      <p>{{ "All checks are fine now." if bill.status == "VALID" else "A person has already decided about it." }} <a href="{{ url_for('bill_page', document_id=bill.document_id) }}">See all its details and history</a></p>
+    </section>
+    {% endif %}
+    {% if bill.corrections %}
+    <section class="card">
+      <h2>Corrections so far</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Detail</th><th>Before</th><th>After</th><th>Reason</th></tr></thead>
+        <tbody>{% for change in bill.corrections %}<tr><td>{{ change.label }}</td><td>{{ change.before }}</td><td>{{ change.after }}</td><td class="soft">{{ change.note }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

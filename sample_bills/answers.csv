@@ -1,0 +1,89 @@
+file_name,is_bad,reason,doc_type
+bill_01.pdf,no,,invoice
+bill_02.pdf,no,,invoice
+bill_03.pdf,no,,invoice
+bill_04.pdf,yes,Bill number is missing,invoice
+bill_05.pdf,no,,invoice
+bill_06.pdf,yes,Shop name is missing,invoice
+bill_07.pdf,no,,invoice
+bill_08.pdf,no,,invoice
+bill_09.pdf,yes,Date is missing,invoice
+bill_10.pdf,no,,invoice
+bill_11.pdf,yes,Total is missing,invoice
+bill_12.pdf,no,,invoice
+bill_13.pdf,yes,45 March does not exist,invoice
+bill_14.pdf,no,,invoice
+bill_15.pdf,yes,Total does not add up,invoice
+bill_16.pdf,no,,invoice
+bill_17.pdf,yes,Bill number is missing,invoice
+bill_18.pdf,no,,invoice
+bill_19.pdf,yes,Due date is before the bill date,invoice
+bill_20.pdf,yes,Total is not a number,invoice
+bill_21.pdf,no,,invoice
+bill_22.pdf,no,,invoice
+bill_23.pdf,yes,Shop name is missing,invoice
+bill_24.pdf,yes,Same bill as bill_02.pdf,invoice
+bill_25.pdf,no,,invoice
+bill_26.pdf,yes,Total does not add up,invoice
+bill_27.pdf,no,,invoice
+bill_28.pdf,yes,Date is missing,invoice
+bill_29.pdf,no,,invoice
+bill_30.pdf,yes,31 February does not exist,invoice
+bill_31.pdf,no,,invoice
+bill_32.pdf,no,,invoice
+bill_33.pdf,yes,Total is missing,invoice
+bill_34.pdf,no,,invoice
+bill_35.pdf,yes,Date is in the future,invoice
+bill_36.pdf,no,,invoice
+bill_37.pdf,yes,"Quantity typed wrongly, amount is far too high",invoice
+bill_38.pdf,yes,Total does not add up,invoice
+bill_39.pdf,no,,invoice
+bill_40.pdf,no,,invoice
+bill_41.pdf,yes,Due date is before the bill date,invoice
+bill_42.pdf,no,,invoice
+bill_43.pdf,yes,Total is zero,invoice
+bill_44.pdf,no,,invoice
+bill_45.pdf,yes,Same bill as bill_21.pdf,invoice
+bill_46.pdf,no,,invoice
+bill_47.pdf,yes,"Same bill as bill_05.pdf, number typed differently",invoice
+bill_48.pdf,no,,invoice
+bill_49.pdf,yes,"Same bill as bill_08.pdf, number typed differently",invoice
+bill_50.pdf,no,,invoice
+cert_01.pdf,no,,certificate
+cert_02.pdf,no,,certificate
+cert_03.pdf,yes,Holder name is missing,certificate
+cert_04.pdf,no,,certificate
+cert_05.pdf,yes,Valid until is before the issue date,certificate
+cert_06.pdf,no,,certificate
+cert_07.pdf,yes,Issue date is in the future,certificate
+cert_08.pdf,yes,Certificate has expired,certificate
+cert_09.pdf,yes,Same certificate as cert_02.pdf,certificate
+cert_10.pdf,yes,30 February does not exist,certificate
+cert_11.pdf,yes,Certificate number is written wrongly,certificate
+cert_12.pdf,no,,certificate
+id_01.pdf,no,,identity
+id_02.pdf,no,,identity
+id_03.pdf,no,,identity
+id_04.pdf,yes,Date of birth is in the future,identity
+id_05.pdf,no,,identity
+id_06.pdf,yes,Aadhaar number is mistyped (wrong check digit),identity
+id_07.pdf,yes,PAN number has the wrong form,identity
+id_08.pdf,yes,Passport has expired,identity
+id_09.pdf,yes,Name is missing,identity
+id_10.pdf,no,,identity
+id_11.pdf,yes,Same ID as id_01.pdf,identity
+id_12.pdf,yes,Age over 120 is not believable,identity
+form_01.pdf,no,,application
+form_02.pdf,no,,application
+form_03.pdf,yes,Email address is incomplete,application
+form_04.pdf,no,,application
+form_05.pdf,yes,Mobile number has only 9 digits,application
+form_06.pdf,no,,application
+form_07.pdf,yes,Applicant name is missing,application
+form_08.pdf,yes,Date of application is in the future,application
+form_09.pdf,no,,application
+form_10.pdf,yes,Applicant is younger than 18,application
+form_11.pdf,yes,Same application as form_04.pdf,application
+form_12.pdf,no,,application
+other_01.pdf,yes,Not a supported kind of document,other
+other_02.pdf,yes,Not a supported kind of document,other

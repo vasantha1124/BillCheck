@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Review desk{% endblock %}
+{% block content %}
+<div class="top">
+  <div>
+    <h1>Review desk</h1>
+    <p>See the document and its mistake side by side, correct it, and check it again.</p>
+  </div>
+  {% if bills %}<a class="button" href="{{ url_for('desk_bill_page', document_id=bills[0].document_id) }}">Start with the oldest</a>{% endif %}
+</div>
+{% if bills %}
+<section class="card">
+  <h2>{{ bills|length }} document{{ "" if bills|length == 1 else "s" }} waiting</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>File</th><th>Kind</th><th>From</th><th>What is wrong</th><th></th></tr></thead>
+      <tbody>
+      {% for bill in bills %}
+        <tr>
+          <td class="nowrap">{{ bill.file_name }}</td>
+          <td class="nowrap">{{ doc_types[type_of(bill)].label }}</td>
+          <td>{{ summary(bill).party or "Not found" }}</td>
+          <td>{{ problems_of(bill)|map(attribute="problem")|join("; ") }}</td>
+          <td class="nowrap"><a href="{{ url_for('desk_bill_page', document_id=bill.document_id) }}" aria-label="Review {{ bill.file_name }}">Review</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% else %}
+<div class="card empty"><h2>Nothing is waiting</h2><p>Documents with a problem appear here after you upload them.</p>
+  <a class="button" href="{{ url_for('upload_page') }}">Upload bills</a></div>
+{% endif %}
+{% endblock %}

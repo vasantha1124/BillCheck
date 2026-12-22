@@ -1,0 +1,3579 @@
+{
+  "DOC-20261221-08EB1BD3": {
+    "document_id": "DOC-20261221-08EB1BD3",
+    "file_name": "bill_01.pdf",
+    "uploaded_at": "2026-12-21T13:04:09.280731+00:00",
+    "decision": null,
+    "file_hash": "2fb82af79ae1ee3315d01b529c51e62b3bd8bac461b65a40a962f38920c54911",
+    "raw": {
+      "bill_no": "INV-2026-0001",
+      "shop": "Sri Lakshmi Traders",
+      "bill_date": "11 January 2026",
+      "due_date": "10 February 2026",
+      "subtotal": "9250.00",
+      "tax": "1665.00",
+      "total": "10915.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0001",
+      "shop": "Sri Lakshmi Traders",
+      "bill_date": "2026-01-11",
+      "due_date": "2026-02-10",
+      "subtotal": "9250.00",
+      "tax": "1665.00",
+      "total": "10915.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-17421F3F": {
+    "document_id": "DOC-20261221-17421F3F",
+    "file_name": "bill_02.pdf",
+    "uploaded_at": "2026-12-21T13:04:09.412786+00:00",
+    "decision": null,
+    "file_hash": "11c87bc6bfb34cabfa1734566cde8f85d96df14dde8984ff9733cbd047383016",
+    "raw": {
+      "bill_no": "INV-2026-0002",
+      "bill_date": "17/01/2026",
+      "shop": "Kaveri Textiles",
+      "due_date": "16/02/2026",
+      "subtotal": "Rs. 8,700.00",
+      "tax": "Rs. 1,566.00",
+      "total": "Rs. 10,266.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0002",
+      "shop": "Kaveri Textiles",
+      "bill_date": "2026-01-17",
+      "due_date": "2026-02-16",
+      "subtotal": "8700.00",
+      "tax": "1566.00",
+      "total": "10266.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-7E9C975B": {
+    "document_id": "DOC-20261221-7E9C975B",
+    "file_name": "bill_03.pdf",
+    "uploaded_at": "2026-12-21T13:04:09.501591+00:00",
+    "decision": null,
+    "file_hash": "8dfaa7837a5f3c63e9c2340b026164f47178fa2612eb66dff569573f7be22927",
+    "raw": {
+      "bill_no": "INV-2026-0003",
+      "shop": "Green Valley Foods",
+      "bill_date": "23-Jan-2026",
+      "due_date": "22-Feb-2026",
+      "subtotal": "Rs 35,400/-",
+      "tax": "Rs 6,372/-",
+      "total": "Rs 41,772/-"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0003",
+      "shop": "Green Valley Foods",
+      "bill_date": "2026-01-23",
+      "due_date": "2026-02-22",
+      "subtotal": "35400.00",
+      "tax": "6372.00",
+      "total": "41772.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-9BC61FCF": {
+    "document_id": "DOC-20261221-9BC61FCF",
+    "file_name": "bill_05.pdf",
+    "uploaded_at": "2026-12-21T13:04:09.771257+00:00",
+    "decision": null,
+    "file_hash": "9ff9ac89c978db4a751862209511d0a51112ce51d0f72d3f1174548f587d4a3a",
+    "raw": {
+      "bill_no": "INV-2026-0005",
+      "bill_date": "2026-02-04",
+      "shop": "Sri Lakshmi Traders",
+      "due_date": "2026-03-06",
+      "subtotal": "Rs. 41,550.00",
+      "tax": "Rs. 7,479.00",
+      "total": "Rs. 49,029.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0005",
+      "shop": "Sri Lakshmi Traders",
+      "bill_date": "2026-02-04",
+      "due_date": "2026-03-06",
+      "subtotal": "41550.00",
+      "tax": "7479.00",
+      "total": "49029.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-BB622847": {
+    "document_id": "DOC-20261221-BB622847",
+    "file_name": "bill_07.pdf",
+    "uploaded_at": "2026-12-21T13:04:09.944167+00:00",
+    "decision": null,
+    "file_hash": "56f12bb3ccf1d64e3bedef05b625ed70dec3176f40b226f0aa16f7d255fdc27f",
+    "raw": {
+      "bill_no": "INV-2026-0007",
+      "shop": "Star Hardware",
+      "bill_date": "16-Feb-2026",
+      "due_date": "18-Mar-2026",
+      "subtotal": "Rs 20,350/-",
+      "tax": "Rs 3,663/-",
+      "total": "Rs 24,013/-"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0007",
+      "shop": "Star Hardware",
+      "bill_date": "2026-02-16",
+      "due_date": "2026-03-18",
+      "subtotal": "20350.00",
+      "tax": "3663.00",
+      "total": "24013.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-5777BE0F": {
+    "document_id": "DOC-20261221-5777BE0F",
+    "file_name": "bill_08.pdf",
+    "uploaded_at": "2026-12-21T13:04:10.021548+00:00",
+    "decision": null,
+    "file_hash": "83ea204cb4e1cf735d5c6bcf5f7f108b2c5c7dfe75c402bfc3e0c1669e7bd2c1",
+    "raw": {
+      "bill_no": "INV-2026-0008",
+      "bill_date": "22 February 2026",
+      "shop": "Anand Electricals",
+      "due_date": "24 March 2026",
+      "subtotal": "INR 11,300.00",
+      "tax": "INR 2,034.00",
+      "total": "INR 13,334.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0008",
+      "shop": "Anand Electricals",
+      "bill_date": "2026-02-22",
+      "due_date": "2026-03-24",
+      "subtotal": "11300.00",
+      "tax": "2034.00",
+      "total": "13334.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-B0959B1B": {
+    "document_id": "DOC-20261221-B0959B1B",
+    "file_name": "bill_10.pdf",
+    "uploaded_at": "2026-12-21T13:04:10.165228+00:00",
+    "decision": null,
+    "file_hash": "9f09484bcf5e0a53a7db3b05a5048da276e1b1c9e32ceb957e1d2c460d27285a",
+    "raw": {
+      "bill_no": "INV-2026-0010",
+      "shop": "Metro Office Supplies",
+      "bill_date": "06/03/2026",
+      "due_date": "05/04/2026",
+      "subtotal": "Rs. 39,400.00",
+      "tax": "Rs. 7,092.00",
+      "total": "Rs. 46,492.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0010",
+      "shop": "Metro Office Supplies",
+      "bill_date": "2026-03-06",
+      "due_date": "2026-04-05",
+      "subtotal": "39400.00",
+      "tax": "7092.00",
+      "total": "46492.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-2131C93B": {
+    "document_id": "DOC-20261221-2131C93B",
+    "file_name": "bill_12.pdf",
+    "uploaded_at": "2026-12-21T13:04:10.361660+00:00",
+    "decision": null,
+    "file_hash": "5208208dc3fb55ec89c276cd613f3d8f592d63c807d72689872e0dfac1961912",
+    "raw": {
+      "bill_no": "INV-2026-0012",
+      "shop": "Metro Office Supplies",
+      "bill_date": "2026-03-18",
+      "due_date": "2026-04-17",
+      "subtotal": "Rs 69,000/-",
+      "tax": "Rs 12,420/-",
+      "total": "Rs 81,420/-"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0012",
+      "shop": "Metro Office Supplies",
+      "bill_date": "2026-03-18",
+      "due_date": "2026-04-17",
+      "subtotal": "69000.00",
+      "tax": "12420.00",
+      "total": "81420.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-37AA30CC": {
+    "document_id": "DOC-20261221-37AA30CC",
+    "file_name": "bill_14.pdf",
+    "uploaded_at": "2026-12-21T13:04:10.540088+00:00",
+    "decision": null,
+    "file_hash": "9763f43b50793d1e571633965093cb376a908bb8444871d3edbdef71e60990b5",
+    "raw": {
+      "bill_no": "INV-2026-0014",
+      "bill_date": "30-Mar-2026",
+      "shop": "Ravi Stores",
+      "due_date": "29-Apr-2026",
+      "subtotal": "Rs 32,650/-",
+      "tax": "Rs 5,877/-",
+      "total": "Rs 38,527/-"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0014",
+      "shop": "Ravi Stores",
+      "bill_date": "2026-03-30",
+      "due_date": "2026-04-29",
+      "subtotal": "32650.00",
+      "tax": "5877.00",
+      "total": "38527.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-85307990": {
+    "document_id": "DOC-20261221-85307990",
+    "file_name": "bill_16.pdf",
+    "uploaded_at": "2026-12-21T13:04:10.837726+00:00",
+    "decision": null,
+    "file_hash": "31d9ce91b22e482fb4e11016f622e151cca44cc45a709d0692e7c82e42847d87",
+    "raw": {
+      "bill_no": "INV-2026-0016",
+      "shop": "Green Valley Foods",
+      "bill_date": "11 April 2026",
+      "due_date": "11 May 2026",
+      "subtotal": "41700.00",
+      "tax": "7506.00",
+      "total": "49206.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0016",
+      "shop": "Green Valley Foods",
+      "bill_date": "2026-04-11",
+      "due_date": "2026-05-11",
+      "subtotal": "41700.00",
+      "tax": "7506.00",
+      "total": "49206.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-DE65A7CD": {
+    "document_id": "DOC-20261221-DE65A7CD",
+    "file_name": "bill_18.pdf",
+    "uploaded_at": "2026-12-21T13:04:11.031131+00:00",
+    "decision": null,
+    "file_hash": "fc78831789ebcd4970d7a495a315a7afde9279d002063a9ea8c0ee0c52c2581c",
+    "raw": {
+      "bill_no": "INV-2026-0018",
+      "shop": "Sri Lakshmi Traders",
+      "bill_date": "23 April 2026",
+      "due_date": "23 May 2026",
+      "subtotal": "3500.00",
+      "tax": "630.00",
+      "total": "4130.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0018",
+      "shop": "Sri Lakshmi Traders",
+      "bill_date": "2026-04-23",
+      "due_date": "2026-05-23",
+      "subtotal": "3500.00",
+      "tax": "630.00",
+      "total": "4130.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-224E1929": {
+    "document_id": "DOC-20261221-224E1929",
+    "file_name": "bill_21.pdf",
+    "uploaded_at": "2026-12-21T13:04:11.277402+00:00",
+    "decision": null,
+    "file_hash": "d4e1dc66d8b2fda8ffa9537f2f6c420b0fa4e62f90dccad1525fc9f0965d2e0f",
+    "raw": {
+      "bill_no": "INV-2026-0021",
+      "shop": "Ravi Stores",
+      "bill_date": "11-May-2026",
+      "due_date": "10-Jun-2026",
+      "subtotal": "Rs. 22,900.00",
+      "tax": "Rs. 4,122.00",
+      "total": "Rs. 27,022.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0021",
+      "shop": "Ravi Stores",
+      "bill_date": "2026-05-11",
+      "due_date": "2026-06-10",
+      "subtotal": "22900.00",
+      "tax": "4122.00",
+      "total": "27022.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-37E6CC61": {
+    "document_id": "DOC-20261221-37E6CC61",
+    "file_name": "bill_22.pdf",
+    "uploaded_at": "2026-12-21T13:04:11.377603+00:00",
+    "decision": null,
+    "file_hash": "5490c2c6a6b315955bd125c0881037b01d0ea7442eb8a5520418f674aac27132",
+    "raw": {
+      "bill_no": "INV-2026-0022",
+      "shop": "Sri Lakshmi Traders",
+      "bill_date": "17/05/2026",
+      "due_date": "16/06/2026",
+      "subtotal": "Rs. 31,000.00",
+      "tax": "Rs. 5,580.00",
+      "total": "Rs. 36,580.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0022",
+      "shop": "Sri Lakshmi Traders",
+      "bill_date": "2026-05-17",
+      "due_date": "2026-06-16",
+      "subtotal": "31000.00",
+      "tax": "5580.00",
+      "total": "36580.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-B2EA3737": {
+    "document_id": "DOC-20261221-B2EA3737",
+    "file_name": "bill_25.pdf",
+    "uploaded_at": "2026-12-21T13:04:11.623954+00:00",
+    "decision": null,
+    "file_hash": "ce7908466b7c27d9237f3e9e35c3fcbb3995f30b4d185db5732a95f37dc906ac",
+    "raw": {
+      "bill_no": "INV-2026-0025",
+      "shop": "Ravi Stores",
+      "bill_date": "2026-06-04",
+      "due_date": "2026-07-04",
+      "subtotal": "Rs 12,100/-",
+      "tax": "Rs 2,178/-",
+      "total": "Rs 14,278/-"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0025",
+      "shop": "Ravi Stores",
+      "bill_date": "2026-06-04",
+      "due_date": "2026-07-04",
+      "subtotal": "12100.00",
+      "tax": "2178.00",
+      "total": "14278.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-946AC655": {
+    "document_id": "DOC-20261221-946AC655",
+    "file_name": "bill_27.pdf",
+    "uploaded_at": "2026-12-21T13:04:11.806067+00:00",
+    "decision": null,
+    "file_hash": "c7f26e19d3ede8aacdf7c30fce6f453a124b01d366ad768459c6a31dbee89e79",
+    "raw": {
+      "bill_no": "INV-2026-0027",
+      "shop": "Star Hardware",
+      "bill_date": "16 June 2026",
+      "due_date": "16 July 2026",
+      "subtotal": "32900.00",
+      "tax": "5922.00",
+      "total": "38822.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0027",
+      "shop": "Star Hardware",
+      "bill_date": "2026-06-16",
+      "due_date": "2026-07-16",
+      "subtotal": "32900.00",
+      "tax": "5922.00",
+      "total": "38822.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-8C442E70": {
+    "document_id": "DOC-20261221-8C442E70",
+    "file_name": "bill_29.pdf",
+    "uploaded_at": "2026-12-21T13:04:12.014181+00:00",
+    "decision": null,
+    "file_hash": "a9ab6eb449a3672ccdc8d8eb7b592ddd5b21bb8b806dcc725cdc7be9f20d24ed",
+    "raw": {
+      "bill_no": "INV-2026-0029",
+      "bill_date": "28 June 2026",
+      "shop": "Kaveri Textiles",
+      "due_date": "28 July 2026",
+      "subtotal": "Rs 18,700/-",
+      "tax": "Rs 3,366/-",
+      "total": "Rs 22,066/-"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0029",
+      "shop": "Kaveri Textiles",
+      "bill_date": "2026-06-28",
+      "due_date": "2026-07-28",
+      "subtotal": "18700.00",
+      "tax": "3366.00",
+      "total": "22066.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-9BC10EC1": {
+    "document_id": "DOC-20261221-9BC10EC1",
+    "file_name": "bill_32.pdf",
+    "uploaded_at": "2026-12-21T13:04:12.349994+00:00",
+    "decision": null,
+    "file_hash": "9f079c94b8784a26be55478f143c0b0527a943eae617f7b7e2b427c1f5ccf6bd",
+    "raw": {
+      "bill_no": "INV-2026-0032",
+      "bill_date": "16 July 2026",
+      "shop": "Anand Electricals",
+      "due_date": "15 August 2026",
+      "subtotal": "Rs. 40,550.00",
+      "tax": "Rs. 7,299.00",
+      "total": "Rs. 47,849.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0032",
+      "shop": "Anand Electricals",
+      "bill_date": "2026-07-16",
+      "due_date": "2026-08-15",
+      "subtotal": "40550.00",
+      "tax": "7299.00",
+      "total": "47849.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-3F343607": {
+    "document_id": "DOC-20261221-3F343607",
+    "file_name": "bill_34.pdf",
+    "uploaded_at": "2026-12-21T13:04:12.528541+00:00",
+    "decision": null,
+    "file_hash": "a518295074c5e7671b599e7864fc464a61e74d4e10dff175fd59cae93f6c757d",
+    "raw": {
+      "bill_no": "INV-2026-0034",
+      "shop": "City Book House",
+      "bill_date": "28-Jul-2026",
+      "due_date": "27-Aug-2026",
+      "subtotal": "INR 54,300.00",
+      "tax": "INR 9,774.00",
+      "total": "INR 64,074.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0034",
+      "shop": "City Book House",
+      "bill_date": "2026-07-28",
+      "due_date": "2026-08-27",
+      "subtotal": "54300.00",
+      "tax": "9774.00",
+      "total": "64074.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-08ED67F5": {
+    "document_id": "DOC-20261221-08ED67F5",
+    "file_name": "bill_36.pdf",
+    "uploaded_at": "2026-12-21T13:04:12.722419+00:00",
+    "decision": null,
+    "file_hash": "3224eab7111c347c37d080706048f94641c4cdf9d9268295f5632d0421ad3c29",
+    "raw": {
+      "bill_no": "INV-2026-0036",
+      "shop": "Green Valley Foods",
+      "bill_date": "09/08/2026",
+      "due_date": "08/09/2026",
+      "subtotal": "Rs. 23,450.00",
+      "tax": "Rs. 4,221.00",
+      "total": "Rs. 27,671.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0036",
+      "shop": "Green Valley Foods",
+      "bill_date": "2026-08-09",
+      "due_date": "2026-09-08",
+      "subtotal": "23450.00",
+      "tax": "4221.00",
+      "total": "27671.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-4C513FBC": {
+    "document_id": "DOC-20261221-4C513FBC",
+    "file_name": "bill_39.pdf",
+    "uploaded_at": "2026-12-21T13:04:13.039407+00:00",
+    "decision": null,
+    "file_hash": "85fc90351ded2112653309c92de9058cd8df6e6a999b55b06bb2095e37d425bb",
+    "raw": {
+      "bill_no": "INV-2026-0039",
+      "shop": "City Book House",
+      "bill_date": "27-Aug-2026",
+      "due_date": "26-Sep-2026",
+      "subtotal": "25800.00",
+      "tax": "4644.00",
+      "total": "30444.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0039",
+      "shop": "City Book House",
+      "bill_date": "2026-08-27",
+      "due_date": "2026-09-26",
+      "subtotal": "25800.00",
+      "tax": "4644.00",
+      "total": "30444.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-514BA3A9": {
+    "document_id": "DOC-20261221-514BA3A9",
+    "file_name": "bill_40.pdf",
+    "uploaded_at": "2026-12-21T13:04:13.112276+00:00",
+    "decision": null,
+    "file_hash": "5e318bd3bef07a2acfb57da5d2c20d9455a0491d8f99b6d99b230a0c11366687",
+    "raw": {
+      "bill_no": "INV-2026-0040",
+      "shop": "Ravi Stores",
+      "bill_date": "02-Sep-2026",
+      "due_date": "02-Oct-2026",
+      "subtotal": "Rs 31,800/-",
+      "tax": "Rs 5,724/-",
+      "total": "Rs 37,524/-"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0040",
+      "shop": "Ravi Stores",
+      "bill_date": "2026-09-02",
+      "due_date": "2026-10-02",
+      "subtotal": "31800.00",
+      "tax": "5724.00",
+      "total": "37524.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-0090509C": {
+    "document_id": "DOC-20261221-0090509C",
+    "file_name": "bill_42.pdf",
+    "uploaded_at": "2026-12-21T13:04:13.306193+00:00",
+    "decision": null,
+    "file_hash": "535e06eabb77086aaba7a884cc684221c28d81372a83b009151c1892d013c27b",
+    "raw": {
+      "bill_no": "INV-2026-0042",
+      "shop": "Kaveri Textiles",
+      "bill_date": "14/09/2026",
+      "due_date": "14/10/2026",
+      "subtotal": "INR 6,950.00",
+      "tax": "INR 1,251.00",
+      "total": "INR 8,201.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0042",
+      "shop": "Kaveri Textiles",
+      "bill_date": "2026-09-14",
+      "due_date": "2026-10-14",
+      "subtotal": "6950.00",
+      "tax": "1251.00",
+      "total": "8201.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-9EBB7420": {
+    "document_id": "DOC-20261221-9EBB7420",
+    "file_name": "bill_44.pdf",
+    "uploaded_at": "2026-12-21T13:04:13.537996+00:00",
+    "decision": null,
+    "file_hash": "d8fe592e45419ca5323ea52a83ee44fee91f9e38829e71519cda77a50c11c033",
+    "raw": {
+      "bill_no": "INV-2026-0044",
+      "bill_date": "26/09/2026",
+      "shop": "Anand Electricals",
+      "due_date": "26/10/2026",
+      "subtotal": "51750.00",
+      "tax": "9315.00",
+      "total": "61065.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0044",
+      "shop": "Anand Electricals",
+      "bill_date": "2026-09-26",
+      "due_date": "2026-10-26",
+      "subtotal": "51750.00",
+      "tax": "9315.00",
+      "total": "61065.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-B8CBB3A9": {
+    "document_id": "DOC-20261221-B8CBB3A9",
+    "file_name": "bill_47.pdf",
+    "uploaded_at": "2026-12-21T13:04:13.821111+00:00",
+    "decision": null,
+    "file_hash": "c21737d73545675b3a0ba523d95579bcd3b8aa3f1d02d0688c9dd11b695c8262",
+    "raw": {
+      "bill_no": "INV20260005",
+      "bill_date": "2026-02-04",
+      "shop": "Sri Lakshmi Traders",
+      "due_date": "2026-03-06",
+      "subtotal": "Rs. 41,550.00",
+      "tax": "Rs. 7,479.00",
+      "total": "Rs. 49,029.00"
+    },
+    "clean": {
+      "bill_no": "INV20260005",
+      "shop": "Sri Lakshmi Traders",
+      "bill_date": "2026-02-04",
+      "due_date": "2026-03-06",
+      "subtotal": "41550.00",
+      "tax": "7479.00",
+      "total": "49029.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-3C22415E": {
+    "document_id": "DOC-20261221-3C22415E",
+    "file_name": "bill_48.pdf",
+    "uploaded_at": "2026-12-21T13:04:13.914602+00:00",
+    "decision": null,
+    "file_hash": "fc9c2508d2992e05f795554ec69e2ced55403ccd3b7e2857f8b80e62f9da70e9",
+    "raw": {
+      "bill_no": "INV-2026-0048",
+      "shop": "Ravi Stores",
+      "bill_date": "20-Oct-2026",
+      "due_date": "19-Nov-2026",
+      "subtotal": "Rs 32,650/-",
+      "tax": "Rs 5,877/-",
+      "total": "Rs 38,527/-"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0048",
+      "shop": "Ravi Stores",
+      "bill_date": "2026-10-20",
+      "due_date": "2026-11-19",
+      "subtotal": "32650.00",
+      "tax": "5877.00",
+      "total": "38527.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-331B308C": {
+    "document_id": "DOC-20261221-331B308C",
+    "file_name": "bill_49.pdf",
+    "uploaded_at": "2026-12-21T13:04:14.021622+00:00",
+    "decision": null,
+    "file_hash": "ea67daaadf5ae42263587ce55931ea85c5ed213076c96b9b4b53209f52854957",
+    "raw": {
+      "bill_no": "INV20260008",
+      "bill_date": "22 February 2026",
+      "shop": "Anand Electricals",
+      "due_date": "24 March 2026",
+      "subtotal": "INR 11,300.00",
+      "tax": "INR 2,034.00",
+      "total": "INR 13,334.00"
+    },
+    "clean": {
+      "bill_no": "INV20260008",
+      "shop": "Anand Electricals",
+      "bill_date": "2026-02-22",
+      "due_date": "2026-03-24",
+      "subtotal": "11300.00",
+      "tax": "2034.00",
+      "total": "13334.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261221-EE48AE91": {
+    "document_id": "DOC-20261221-EE48AE91",
+    "file_name": "bill_50.pdf",
+    "uploaded_at": "2026-12-21T13:04:14.112547+00:00",
+    "decision": null,
+    "file_hash": "2e16a91ec41744c1552bee2d7545233208f3c6342d56d177e82ba8ac3e59a117",
+    "raw": {
+      "bill_no": "INV-2026-0050",
+      "bill_date": "01-Nov-2026",
+      "shop": "Ravi Stores",
+      "due_date": "01-Dec-2026",
+      "subtotal": "37500.00",
+      "tax": "6750.00",
+      "total": "44250.00"
+    },
+    "clean": {
+      "bill_no": "INV-2026-0050",
+      "shop": "Ravi Stores",
+      "bill_date": "2026-11-01",
+      "due_date": "2026-12-01",
+      "subtotal": "37500.00",
+      "tax": "6750.00",
+      "total": "44250.00"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_NO",
+        "name": "Bill number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_SHOP",
+        "name": "Shop name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_BILL_DATE",
+        "name": "Bill date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TOTAL",
+        "name": "Total is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_BILL_NO",
+        "name": "Bill number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_AMOUNT",
+        "name": "Amounts are numbers",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_NOT_POSITIVE",
+        "name": "Total is more than zero",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "TOTAL_MISMATCH",
+        "name": "Subtotal + tax = total",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUE_BEFORE_BILL",
+        "name": "Due date is after bill date",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Bill date is not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE_BILL",
+        "name": "Bill was not sent before",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "UNUSUAL_AMOUNT",
+        "name": "Total is not unusually high",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261222-3DCAD9AD": {
+    "document_id": "DOC-20261222-3DCAD9AD",
+    "file_name": "cert_12.pdf",
+    "uploaded_at": "2026-12-22T04:31:33.843879+00:00",
+    "decision": null,
+    "doc_type": "certificate",
+    "file_hash": "fbcdb881e59d93fb454b243955497823151937632233fd88add80b5bf6d0107a",
+    "raw": {
+      "certificate_no": "CERT-2026-112",
+      "holder": "Suresh Babu",
+      "title": "First Aid Training",
+      "issued_by": "Deccan Training Academy",
+      "issue_date": "04/03/2026"
+    },
+    "clean": {
+      "certificate_no": "CERT-2026-112",
+      "holder": "Suresh Babu",
+      "title": "First Aid Training",
+      "issued_by": "Deccan Training Academy",
+      "issue_date": "2026-03-04",
+      "valid_until": null
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_CERTIFICATE_NO",
+        "name": "Certificate number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_HOLDER",
+        "name": "Awarded to is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_TITLE",
+        "name": "Certificate for is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_ISSUED_BY",
+        "name": "Issued by is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_ISSUE_DATE",
+        "name": "Issue date is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_CODE",
+        "name": "Number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DATE_ORDER",
+        "name": "Valid until is after the issue date",
+        "result": "skip",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Dates are not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "EXPIRED",
+        "name": "Has not expired",
+        "result": "skip",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE",
+        "name": "Was not sent before",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261222-C0245382": {
+    "document_id": "DOC-20261222-C0245382",
+    "file_name": "form_01.pdf",
+    "uploaded_at": "2026-12-22T04:31:33.962876+00:00",
+    "decision": null,
+    "doc_type": "application",
+    "file_hash": "5de3c38e904c883e97ddc6ee18ab0a25edc4afdbe3010708db02c1b9e14f2aaa",
+    "raw": {
+      "application_no": "APP-2026-001",
+      "applicant": "Sneha Iyer",
+      "applied_for": "Library Assistant",
+      "email": "sneha.iyer@example.com",
+      "phone": "+91 6139624595",
+      "applied_on": "6 September 2026",
+      "date_of_birth": "26 April 2000"
+    },
+    "clean": {
+      "application_no": "APP-2026-001",
+      "applicant": "Sneha Iyer",
+      "applied_for": "Library Assistant",
+      "email": "sneha.iyer@example.com",
+      "phone": "+91 6139624595",
+      "applied_on": "2026-09-06",
+      "date_of_birth": "2000-04-26"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLICATION_NO",
+        "name": "Application number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLICANT",
+        "name": "Applicant name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLIED_FOR",
+        "name": "Applied for is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_EMAIL",
+        "name": "Email is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_PHONE",
+        "name": "Mobile number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLIED_ON",
+        "name": "Date of application is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_CODE",
+        "name": "Number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_EMAIL",
+        "name": "Email address is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_PHONE",
+        "name": "Mobile number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Dates are not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "AGE",
+        "name": "Age is believable",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE",
+        "name": "Was not sent before",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261222-D7FF1CFF": {
+    "document_id": "DOC-20261222-D7FF1CFF",
+    "file_name": "form_02.pdf",
+    "uploaded_at": "2026-12-22T04:31:34.104692+00:00",
+    "decision": null,
+    "doc_type": "application",
+    "file_hash": "4c611fbc91ecd3367a7bf7a927c162628d3c52487cfd2792df36a3710684a45b",
+    "raw": {
+      "application_no": "APP-2026-002",
+      "applicant": "Vikram Naidu",
+      "applied_for": "Junior Developer",
+      "email": "vikram.naidu@example.com",
+      "phone": "09774121547",
+      "applied_on": "11/09/2026",
+      "date_of_birth": "05/10/2002"
+    },
+    "clean": {
+      "application_no": "APP-2026-002",
+      "applicant": "Vikram Naidu",
+      "applied_for": "Junior Developer",
+      "email": "vikram.naidu@example.com",
+      "phone": "+91 9774121547",
+      "applied_on": "2026-09-11",
+      "date_of_birth": "2002-10-05"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLICATION_NO",
+        "name": "Application number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLICANT",
+        "name": "Applicant name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLIED_FOR",
+        "name": "Applied for is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_EMAIL",
+        "name": "Email is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_PHONE",
+        "name": "Mobile number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLIED_ON",
+        "name": "Date of application is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_CODE",
+        "name": "Number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_EMAIL",
+        "name": "Email address is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_PHONE",
+        "name": "Mobile number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Dates are not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "AGE",
+        "name": "Age is believable",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE",
+        "name": "Was not sent before",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261222-F34B83E3": {
+    "document_id": "DOC-20261222-F34B83E3",
+    "file_name": "form_04.pdf",
+    "uploaded_at": "2026-12-22T04:31:34.370126+00:00",
+    "decision": null,
+    "doc_type": "application",
+    "file_hash": "39f261674188ea0f0275263a5301a7afa0b4f0fc6e99fb5df294759da78f0946",
+    "raw": {
+      "application_no": "APP-2026-004",
+      "applicant": "Arjun Patel",
+      "applied_for": "Library Assistant",
+      "email": "arjun.patel@example.com",
+      "phone": "78885 39336",
+      "applied_on": "21/09/2026",
+      "date_of_birth": "17/07/1997"
+    },
+    "clean": {
+      "application_no": "APP-2026-004",
+      "applicant": "Arjun Patel",
+      "applied_for": "Library Assistant",
+      "email": "arjun.patel@example.com",
+      "phone": "+91 7888539336",
+      "applied_on": "2026-09-21",
+      "date_of_birth": "1997-07-17"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLICATION_NO",
+        "name": "Application number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLICANT",
+        "name": "Applicant name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLIED_FOR",
+        "name": "Applied for is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_EMAIL",
+        "name": "Email is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_PHONE",
+        "name": "Mobile number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLIED_ON",
+        "name": "Date of application is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_CODE",
+        "name": "Number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_EMAIL",
+        "name": "Email address is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_PHONE",
+        "name": "Mobile number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Dates are not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "AGE",
+        "name": "Age is believable",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE",
+        "name": "Was not sent before",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "VALID"
+  },
+  "DOC-20261222-24BA5FC9": {
+    "document_id": "DOC-20261222-24BA5FC9",
+    "file_name": "form_05.pdf",
+    "uploaded_at": "2026-12-22T04:31:34.476180+00:00",
+    "decision": {
+      "note": "xyz",
+      "time": "2026-12-22T04:32:54.297256+00:00"
+    },
+    "doc_type": "application",
+    "file_hash": "15fb4cf175374adce4c31f03b5c4602187fee8fb0aab33536613fd50ed7ae44a",
+    "raw": {
+      "application_no": "APP-2026-005",
+      "applicant": "Lakshmi Devi",
+      "applied_for": "Junior Developer",
+      "email": "lakshmi.devi@example.com",
+      "phone": "98480 2233",
+      "applied_on": "26-Sep-2026",
+      "date_of_birth": "09-Feb-2003"
+    },
+    "clean": {
+      "application_no": "APP-2026-005",
+      "applicant": "Lakshmi Devi",
+      "applied_for": "Junior Developer",
+      "email": "lakshmi.devi@example.com",
+      "phone": null,
+      "applied_on": "2026-09-26",
+      "date_of_birth": "2003-02-09"
+    },
+    "checks": [
+      {
+        "code": "READABLE",
+        "name": "PDF can be read",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLICATION_NO",
+        "name": "Application number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLICANT",
+        "name": "Applicant name is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLIED_FOR",
+        "name": "Applied for is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_EMAIL",
+        "name": "Email is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_PHONE",
+        "name": "Mobile number is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "MISSING_APPLIED_ON",
+        "name": "Date of application is present",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_CODE",
+        "name": "Number is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_DATE",
+        "name": "Dates are real",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_EMAIL",
+        "name": "Email address is well formed",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "INVALID_PHONE",
+        "name": "Mobile number is well formed",
+        "result": "fail",
+        "problem": "Not a 10-digit mobile number (Mobile number: 98480 2233)"
+      },
+      {
+        "code": "FUTURE_DATE",
+        "name": "Dates are not in the future",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "AGE",
+        "name": "Age is believable",
+        "result": "pass",
+        "problem": ""
+      },
+      {
+        "code": "DUPLICATE",
+        "name": "Was not sent before",
+        "result": "pass",
+        "problem": ""
+      }
+    ],
+    "status": "APPROVED"
+  }
+}

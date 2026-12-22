@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "parts.html" import bill_table with context %}
+{% block title %}Bills{% endblock %}
+{% block style %}
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 18px; }
+  .filters div { flex: 1 1 200px; max-width: 320px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="top">
+  <div>
+    <h1>Bills</h1>
+    <p>Every uploaded document. Choose “Needs review” to see the ones waiting for a person.</p>
+  </div>
+  <a class="button" href="{{ url_for('upload_page') }}">Upload bills</a>
+</div>
+
+<form class="filters" method="get">
+  <div>
+    <label for="search">Search</label>
+    <input id="search" name="search" value="{{ search }}" placeholder="Number, name or file name">
+  </div>
+  <div>
+    <label for="status">Status</label>
+    <select id="status" name="status" onchange="this.form.submit()">
+      <option value="">All</option>
+      {% for value, label in status_labels.items() %}
+      <option value="{{ value }}" {{ "selected" if value == status }}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="type">Kind of document</label>
+    <select id="type" name="type" onchange="this.form.submit()">
+      <option value="">All</option>
+      {% for value, kind in doc_types.items() %}
+      <option value="{{ value }}" {{ "selected" if value == doc_type }}>{{ kind.plural }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="button plain">Search</button>
+</form>
+
+{% if bills %}
+<section class="card">
+  <h2>{{ bills|length }} document{{ "" if bills|length == 1 else "s" }}</h2>
+  {{ bill_table(bills) }}
+</section>
+{% else %}
+<div class="card empty">
+  <h2>{{ "No documents match" if any_bills else "No documents yet" }}</h2>
+  <p>{{ "Try another search, status or kind." if any_bills else "Documents appear here after you upload them." }}</p>
+  {% if any_bills %}<a class="button plain" href="{{ url_for('bills_page') }}">Show all documents</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

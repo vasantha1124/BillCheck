@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}BillCheck{% endblock %} · BillCheck</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233b6fe0'/><path d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #060c18;
+    --side: #08101f;
+    --card: #0c1526;
+    --raised: #13203a;
+    --line: #1d2b47;
+    --text: #edf2fb;
+    --soft: #9dabc4;
+    --blue: #3b6fe0;
+    --blue-text: #86acff;
+    --good: #0aac23;      --good-text: #62d175;  --good-wash: #0c2a1b;
+    --warn: #fbb315;      --warn-text: #fbc44d;  --warn-wash: #2f2712;
+    --bad: #dc3c3d;       --bad-text: #ff8f8f;   --bad-wash: #331820;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.55 system-ui, "Segoe UI", sans-serif; }
+  a { color: var(--blue-text); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+
+  .frame { display: grid; grid-template-columns: 228px minmax(0, 1fr); min-height: 100vh; }
+  .side { background: var(--side); border-right: 1px solid var(--line); padding: 22px 14px; }
+  .side nav { position: sticky; top: 22px; display: grid; gap: 4px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 10px 20px; font-size: 18px; font-weight: 650; color: var(--text); }
+  .brand:hover { text-decoration: none; }
+  .brand svg { width: 28px; height: 28px; }
+  .link { display: flex; align-items: center; gap: 11px; padding: 9px 11px; border-radius: 8px; color: var(--soft); white-space: nowrap; }
+  .link:hover { background: var(--card); color: var(--text); text-decoration: none; }
+  .link.here { background: var(--raised); color: var(--text); }
+  .link svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  main { padding: 30px 34px 60px; max-width: 1240px; width: 100%; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px 24px; margin-bottom: 24px; }
+  h1 { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 650; text-wrap: balance; overflow-wrap: anywhere; }
+  h2 { margin: 0 0 14px; font-size: 16px; font-weight: 620; }
+  .top p, .soft { color: var(--soft); }
+  .top p { margin: 4px 0 0; max-width: 68ch; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .two > .card { margin-bottom: 0; }
+  .two { margin-bottom: 18px; }
+
+  .button { display: inline-block; border: 1px solid transparent; border-radius: 8px; padding: 9px 16px; background: var(--blue); color: #fff; font: inherit; font-weight: 580; cursor: pointer; }
+  .button:hover { background: #4a7cea; text-decoration: none; }
+  .button.plain { background: transparent; border-color: var(--line); color: var(--text); }
+  .button.plain:hover { background: var(--raised); }
+  .button:disabled { opacity: .55; cursor: default; }
+  input, select, textarea { width: 100%; background: var(--page); color: var(--text); border: 1px solid #34466a; border-radius: 8px; padding: 9px 11px; font: inherit; }
+  label { display: block; margin-bottom: 6px; color: var(--soft); }
+
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 550; font-size: 13px; color: var(--soft); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.number:not(:last-child), th.number:not(:last-child) { padding-right: 26px; }
+  .nowrap { white-space: nowrap; }
+
+  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 6px; font-size: 13px; font-weight: 560; white-space: nowrap; background: var(--raised); color: var(--soft); }
+  .tag.VALID, .tag.APPROVED, .tag.pass { background: var(--good-wash); color: var(--good-text); }
+  .tag.NEEDS_REVIEW { background: var(--warn-wash); color: var(--warn-text); }
+  .tag.REJECTED, .tag.fail { background: var(--bad-wash); color: var(--bad-text); }
+
+  .empty { text-align: center; padding: 46px 20px; }
+  .empty p { margin: 0 auto 18px; color: var(--soft); max-width: 52ch; }
+
+  @media (max-width: 860px) {
+    .frame { display: block; }
+    .side { border-right: 0; border-bottom: 1px solid var(--line); padding: 14px 16px 10px; }
+    .brand { padding: 0 0 10px; }
+    .side nav { position: static; display: flex; overflow-x: auto; }
+    main { padding: 22px 16px 44px; }
+    .two { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+{% block style %}{% endblock %}
+</head>
+<body>
+<div class="frame">
+  <header class="side">
+    <nav aria-label="Main">
+      {% set here = request.endpoint %}
+      <a class="brand" href="{{ url_for('dashboard') }}">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3b6fe0"/><path d="M9 17l5 5 9-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        BillCheck
+      </a>
+      {% for endpoint, label, icon in [
+        ("dashboard", "Overview", "M4 4h6v7H4zM14 4h6v4h-6zM14 12h6v8h-6zM4 15h6v5H4z"),
+        ("upload_page", "Upload bills", "M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"),
+        ("bills_page", "Bills", "M6 3h9l4 4v14H6zM9 11h7M9 15h7"),
+        ("history_page", "History", "M12 7v5l3 2M4 12a8 8 0 1 0 3-6.2M4 4v4h4"),
+        ("rules_page", "Rules", "M4 6l2 2 3-4M12 6h8M4 17l2 2 3-4M12 17h8"),
+        ("accuracy_page", "Accuracy", "M4 20V4M4 20h16M8 16v-4M13 16V8M18 16v-6")] %}
+      <a class="link {{ 'here' if here == endpoint or (endpoint == 'bills_page' and here == 'bill_page') }}" {% if here == endpoint %}aria-current="page"{% endif %} href="{{ url_for(endpoint) }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg>{{ label }}</a>
+      {% endfor %}
+      {% for endpoint, label, icon in [
+        ("desk_page", "Review desk", "M4 4h7v16H4zM15 8l2 2 4-4M15 16h6"),
+        ("live_page", "Live track", "M3 12h4l3-7 4 14 3-7h4"),
+        ("shops_page", "Shop reports", "M4 9l2-5h12l2 5M5 9v11h14V9M4 9h16M10 20v-6h4v6"),
+        ("tuner_page", "Rule tuner", "M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4")] %}
+      <a class="link {{ 'here' if here == endpoint or (endpoint == 'desk_page' and here in ('desk_bill_page', 'desk_check_again')) }}" {% if here == endpoint %}aria-current="page"{% endif %} href="{{ url_for(endpoint) }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main>{% block content scoped %}{% endblock %}</main>
+</div>
+</body>
+</html>

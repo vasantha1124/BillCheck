@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<div class="top">
+  <div>
+    <h1>Audit history</h1>
+    <p>Every step for every document, newest first. The website can only add lines here. It cannot change or delete them.</p>
+  </div>
+</div>
+{% if events %}
+<section class="card">
+  <h2>{{ "Newest 300 of " ~ total if total > 300 else total }} entries</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Time</th><th>Bill</th><th>Step</th><th>Detail</th></tr></thead>
+      <tbody>
+      {% for event in events %}
+        <tr>
+          <td class="nowrap soft">{{ event.time|when }}</td>
+          <td class="nowrap">{% if event.document_id in names %}<a href="{{ url_for('bill_page', document_id=event.document_id) }}">{{ names[event.document_id] }}</a>{% else %}{{ event.document_id }}{% endif %}</td>
+          <td>{{ event.action|capitalize }}</td>
+          <td>{{ event.detail }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% else %}
+<div class="card empty"><h2>No history yet</h2><p>Each step is written here when you upload a document.</p></div>
+{% endif %}
+{% endblock %}

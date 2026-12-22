@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Rule tuner{% endblock %}
+{% block style %}
+<style>
+  .score { font-size: 44px; line-height: 1.15; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .limit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; align-items: baseline; }
+  .limit output { font-size: 24px; font-weight: 640; font-variant-numeric: tabular-nums; }
+  input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--blue); height: 32px; }
+  .ends { display: flex; justify-content: space-between; color: var(--soft); font-size: 13px; margin-bottom: 14px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="top">
+  <div>
+    <h1>Rule tuner</h1>
+    <p>One rule puts an invoice aside when its total is unusually high. Move the limit and see how precision and recall change on the sample documents. Only invoices have a total, so the other kinds are not affected by this limit.</p>
+  </div>
+</div>
+{% if not has_samples %}
+<div class="card empty"><h2>No sample bills found</h2><p>Run “python make_samples.py” in the terminal to create them, then reload this page.</p></div>
+{% else %}
+<p id="loading" role="status">Reading the sample documents. This takes a few seconds…</p>
+<div id="tuner" hidden>
+  <section class="card">
+    <div class="limit"><label for="limit">Put an invoice aside when its total is above</label><output id="shown" for="limit"></output></div>
+    <input type="range" id="limit" min="5000" max="200000" step="1000" value="{{ limit }}">
+    <div class="ends"><span>Rs. 5,000</span><span>Rs. 200,000</span></div>
+    <button class="button plain" id="reset">Back to the limit in use</button>
+  </section>
+  <div class="two">
+    <section class="card"><h2>Precision</h2><div class="score" id="precision"></div><p class="soft" id="precision-text"></p></section>
+    <section class="card"><h2>Recall</h2><div class="score" id="recall"></div><p class="soft" id="recall-text"></p></section>
+  </div>
+  <section class="card">
+    <h2 id="wrong-title"></h2>
+    <div class="scroll"><table>
+      <thead><tr><th>File</th><th>Mistake</th><th class="number">Total</th><th>Our answer</th></tr></thead>
+      <tbody id="wrong"></tbody>
+    </table></div>
+  </section>
+  <p class="soft">This page is only for trying things out. The website keeps using Rs. {{ "{:,}".format(limit) }}. A very high limit can look perfect on our small set of samples, but then real typing mistakes in large amounts would slip through.</p>
+</div>
+<script>
+  const get = id => document.getElementById(id);
+  const inUse = {{ limit }};
+  const rupees = value => "Rs. " + value.toLocaleString("en-US");
+  const percent = (part, whole) => whole ? (part / whole * 100).toFixed(1) + "%" : "n/a";
+  let bills = [];
+
+  function show() {
+    const limit = Number(get("limit").value);
+    const putAside = bill => bill.caught || (bill.total !== null && bill.total > limit);
+    const aside = bills.filter(putAside), bad = bills.filter(bill => bill.bad);
+    const caught = aside.filter(bill => bill.bad).length;
+    get("shown").textContent = rupees(limit) + (limit === inUse ? " (in use)" : "");
+    get("precision").textContent = percent(caught, aside.length);
+    get("precision-text").textContent = `${aside.length} documents put aside, and ${caught} of them really were bad.`;
+    get("recall").textContent = percent(caught, bad.length);
+    get("recall-text").textContent = `${bad.length} documents are really bad, and ${caught} of them were caught.`;
+    const mistakes = bills.filter(bill => putAside(bill) !== bill.bad);
+    get("wrong-title").textContent = `${mistakes.length} mistake${mistakes.length === 1 ? "" : "s"} with this limit`;
+    get("wrong").replaceChildren(...mistakes.map(bill => {
+      const row = document.createElement("tr");
+      for (const text of [bill.file_name, bill.bad ? "Missed a bad bill" : "False alarm",
+                          bill.total === null ? "Not found" : rupees(bill.total), bill.reason || "Nothing is wrong"])
+        row.insertCell().textContent = text;
+      row.cells[2].className = "number";
+      return row;
+    }));
+  }
+
+  get("limit").addEventListener("input", show);
+  get("reset").addEventListener("click", () => { get("limit").value = inUse; show(); });
+  fetch("{{ url_for('tuner_data') }}").then(reply => reply.json()).then(result => {
+    if (result.error) throw result.error;
+    bills = result.rows;
+    get("loading").hidden = true;
+    get("tuner").hidden = false;
+    show();
+  }).catch(() => get("loading").textContent = "Could not read the sample documents. Check the terminal where app.py is running.");
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% from "parts.html" import tag with context %}
+{% block title %}{{ summary(bill).number or bill.file_name }}{% endblock %}
+{% block style %}
+<style>
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .alert { border-color: #6a5517; }
+  .alert ul { margin: 0 0 18px; padding-left: 20px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .steps small { display: block; color: var(--soft); font-size: 13px; }
+  .steps li { overflow-wrap: anywhere; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="top">
+  <div>
+    <h1>{{ summary(bill).number or bill.file_name }}</h1>
+    <p>{{ tag(bill.status) }} &nbsp;{{ doc_types[type_of(bill)].label }}: {{ bill.file_name }}, uploaded {{ bill.uploaded_at|when }}</p>
+  </div>
+  <a class="button plain" href="{{ url_for('bill_file', document_id=bill.document_id) }}" target="_blank">Open the PDF</a>
+</div>
+
+{% if bill.status == "NEEDS_REVIEW" %}
+<section class="card alert">
+  <h2>This document needs your decision</h2>
+  <p><a href="{{ url_for('desk_bill_page', document_id=bill.document_id) }}">Correct it on the review desk</a></p>
+  <ul>{% for check in problems_of(bill) %}<li>{{ check.problem }}</li>{% endfor %}</ul>
+  <form method="post" action="{{ url_for('decide', document_id=bill.document_id) }}">
+    <label for="note">Reason for your decision</label>
+    <input id="note" name="note" required maxlength="500" placeholder="For example: checked with the shop, amount is correct">
+    <div class="choices">
+      <button class="button" name="choice" value="APPROVED">Approve</button>
+      <button class="button plain" name="choice" value="REJECTED">Reject</button>
+    </div>
+  </form>
+</section>
+{% elif bill.decision %}
+<section class="card">
+  <h2>{{ status_labels[bill.status] }} by a person</h2>
+  <div>{{ bill.decision.note }}</div>
+  <span class="soft">{{ bill.decision.time|when }}</span>
+</section>
+{% endif %}
+
+{% if bill.corrections %}
+<section class="card">
+  <h2>Corrected by a person</h2>
+  <ul>{% for change in bill.corrections %}<li>{{ change.label }}: {{ change.before }} changed to {{ change.after }}. <span class="soft">{{ change.note }}, {{ change.time|when }}</span></li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>Details</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Detail</th><th>Written on the document</th><th>Rewritten in standard style</th></tr></thead>
+      <tbody>
+      {% for name, label, kind, required in schema %}
+        <tr>
+          <td class="soft">{{ label }}</td>
+          <td>{{ bill.raw.get(name) or "Not found" }}</td>
+          <td>{% if bill.clean[name] %}{{ bill.clean[name] }}{% elif bill.raw.get(name) %}<span class="tag fail">✕ Not valid</span>{% else %}<span class="soft">Empty</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="two">
+  <section class="card">
+    <h2>Checks</h2>
+    <table>
+      {% for check in bill.checks %}
+      <tr>
+        <td>{{ check.name }}</td>
+        <td class="number"><span class="tag {{ check.result }}">{{ {"pass": "✓ Passed", "fail": "✕ Failed", "skip": "Not checked"}[check.result] }}</span></td>
+      </tr>
+      {% endfor %}
+    </table>
+    <p class="soft">“Not checked” means a detail needed for that check was missing.</p>
+  </section>
+  <section class="card">
+    <h2>History of this document</h2>
+    <ol class="steps">
+      {% for event in events %}
+      <li>{{ event.action|capitalize }}: {{ event.detail }}<small>{{ event.time|when }}</small></li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+{% endblock %}

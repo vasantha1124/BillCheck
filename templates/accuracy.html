@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Accuracy{% endblock %}
+{% block style %}
+<style>
+  .score { font-size: 44px; line-height: 1.15; font-weight: 650; }
+  .grid4 th[scope=row] { color: var(--text); font-size: 15px; }
+  .grid4 td b { font-size: 20px; margin-right: 6px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="top">
+  <div>
+    <h1>Accuracy</h1>
+    <p>The program checks the sample documents, and its decisions are compared with our answer list (answers.csv). Your saved documents are not affected.</p>
+  </div>
+  {% if has_samples %}
+  <form method="post" onsubmit="const b = this.querySelector('button'); b.disabled = true; b.textContent = 'Measuring…'">
+    <button class="button">{{ "Measure again" if result else "Measure accuracy" }}</button>
+  </form>
+  {% endif %}
+</div>
+{% if not has_samples %}
+<div class="card empty"><h2>No sample bills found</h2><p>Run “python make_samples.py” in the terminal to create them, then reload this page.</p></div>
+{% elif not result %}
+<div class="card empty"><h2>Not measured yet</h2><p>Click “Measure accuracy” to test the program on the sample documents.</p></div>
+{% else %}
+<div class="two">
+  <section class="card">
+    <h2>Precision</h2>
+    <div class="score">{{ result.precision|percent }}</div>
+    <p class="soft">The program put {{ result.tp + result.fp }} documents aside, and {{ result.tp }} of them really were bad.</p>
+  </section>
+  <section class="card">
+    <h2>Recall</h2>
+    <div class="score">{{ result.recall|percent }}</div>
+    <p class="soft">There were {{ result.tp + result.fn }} bad documents, and the program caught {{ result.tp }} of them.</p>
+  </section>
+</div>
+<section class="card">
+  <h2>All {{ result.rows|length }} decisions</h2>
+  <div class="scroll">
+    <table class="grid4">
+      <thead><tr><th></th><th>Program put it aside</th><th>Program accepted it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Really bad</th><td><b>{{ result.tp }}</b> <span class="soft">caught (true positive)</span></td><td><b>{{ result.fn }}</b> <span class="soft">missed (false negative)</span></td></tr>
+        <tr><th scope="row">Really good</th><td><b>{{ result.fp }}</b> <span class="soft">false alarm (false positive)</span></td><td><b>{{ result.tn }}</b> <span class="soft">correct (true negative)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% if result.kinds %}
+<section class="card">
+  <h2>Each kind of document</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kind</th><th class="number">Samples</th><th class="number">Kind found correctly</th><th class="number">Precision</th><th class="number">Recall</th></tr></thead>
+      <tbody>
+      {% for kind, count in result.kinds.items() %}
+        <tr><td>{{ doc_types[kind].plural if kind in doc_types else kind }}</td>
+          <td class="number">{{ count.TP + count.FP + count.FN + count.TN }}</td>
+          <td class="number">{{ count.type_right }}</td>
+          <td class="number">{{ (count.TP / (count.TP + count.FP))|percent if count.TP + count.FP else "n/a" }}</td>
+          <td class="number">{{ (count.TP / (count.TP + count.FN))|percent if count.TP + count.FN else "n/a" }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% for title, wanted in [("Mistakes the program made", ["FP", "FN"]), ("Bad documents it caught", ["TP"])] %}
+<section class="card">
+  <h2>{{ title }}</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>File</th><th>Outcome</th><th>Our answer</th><th>What the program said</th></tr></thead>
+      <tbody>
+      {% for row in result.rows if row.outcome in wanted %}
+        <tr><td class="nowrap">{{ row.file_name }}</td>
+          <td class="nowrap">{{ {"TP": "Caught", "FP": "False alarm", "FN": "Missed"}[row.outcome] }}</td>
+          <td>{{ row.reason or "Nothing is wrong" }}</td><td class="soft">{{ row.found or "No problems found" }}</td></tr>
+      {% else %}<tr><td colspan="4" class="soft">None</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endfor %}
+<p class="soft">Measured {{ result.measured_at|when }}. These sample documents were made by us, so scores on real documents may be different.</p>
+{% endif %}
+{% endblock %}

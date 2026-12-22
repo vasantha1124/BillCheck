@@ -1,0 +1,311 @@
+{
+  "measured_at": "2026-12-21T13:07:50.648139+00:00",
+  "tp": 21,
+  "fp": 2,
+  "fn": 2,
+  "tn": 25,
+  "rows": [
+    {
+      "file_name": "bill_01.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_02.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_03.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_04.pdf",
+      "outcome": "TP",
+      "reason": "Bill number is missing",
+      "found": "Bill number is missing"
+    },
+    {
+      "file_name": "bill_05.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_06.pdf",
+      "outcome": "TP",
+      "reason": "Shop name is missing",
+      "found": "Shop name is missing"
+    },
+    {
+      "file_name": "bill_07.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_08.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_09.pdf",
+      "outcome": "TP",
+      "reason": "Date is missing",
+      "found": "Bill date is missing"
+    },
+    {
+      "file_name": "bill_10.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_11.pdf",
+      "outcome": "TP",
+      "reason": "Total is missing",
+      "found": "Total is missing"
+    },
+    {
+      "file_name": "bill_12.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_13.pdf",
+      "outcome": "TP",
+      "reason": "45 March does not exist",
+      "found": "Not a real date (Bill date: 45 March 2026)"
+    },
+    {
+      "file_name": "bill_14.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_15.pdf",
+      "outcome": "TP",
+      "reason": "Total does not add up",
+      "found": "Subtotal + tax is 37,052.00 but the total says 500.00"
+    },
+    {
+      "file_name": "bill_16.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_17.pdf",
+      "outcome": "TP",
+      "reason": "Bill number is missing",
+      "found": "Bill number is missing"
+    },
+    {
+      "file_name": "bill_18.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_19.pdf",
+      "outcome": "TP",
+      "reason": "Due date is before the bill date",
+      "found": "Due date is before the bill date"
+    },
+    {
+      "file_name": "bill_20.pdf",
+      "outcome": "TP",
+      "reason": "Total is not a number",
+      "found": "Not a number (Total: Rs. 12O5.OO)"
+    },
+    {
+      "file_name": "bill_21.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_22.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_23.pdf",
+      "outcome": "TP",
+      "reason": "Shop name is missing",
+      "found": "Shop name is missing"
+    },
+    {
+      "file_name": "bill_24.pdf",
+      "outcome": "TP",
+      "reason": "Same bill as bill_02.pdf",
+      "found": "Already sent as bill_02.pdf (sample)"
+    },
+    {
+      "file_name": "bill_25.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_26.pdf",
+      "outcome": "TP",
+      "reason": "Total does not add up",
+      "found": "Subtotal + tax is 27,140.00 but the total says 99,000.00"
+    },
+    {
+      "file_name": "bill_27.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_28.pdf",
+      "outcome": "TP",
+      "reason": "Date is missing",
+      "found": "Bill date is missing"
+    },
+    {
+      "file_name": "bill_29.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_30.pdf",
+      "outcome": "TP",
+      "reason": "31 February does not exist",
+      "found": "Not a real date (Bill date: 31/02/2026)"
+    },
+    {
+      "file_name": "bill_31.pdf",
+      "outcome": "FP",
+      "reason": "",
+      "found": "Total is above the usual limit of 100,000"
+    },
+    {
+      "file_name": "bill_32.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_33.pdf",
+      "outcome": "TP",
+      "reason": "Total is missing",
+      "found": "Total is missing"
+    },
+    {
+      "file_name": "bill_34.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_35.pdf",
+      "outcome": "TP",
+      "reason": "Date is in the future",
+      "found": "Bill date is in the future"
+    },
+    {
+      "file_name": "bill_36.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_37.pdf",
+      "outcome": "TP",
+      "reason": "Quantity typed wrongly, amount is far too high",
+      "found": "Total is above the usual limit of 100,000"
+    },
+    {
+      "file_name": "bill_38.pdf",
+      "outcome": "TP",
+      "reason": "Total does not add up",
+      "found": "Subtotal + tax is 20,060.00 but the total says 7,777.00"
+    },
+    {
+      "file_name": "bill_39.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_40.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_41.pdf",
+      "outcome": "TP",
+      "reason": "Due date is before the bill date",
+      "found": "Due date is before the bill date"
+    },
+    {
+      "file_name": "bill_42.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_43.pdf",
+      "outcome": "TP",
+      "reason": "Total is zero",
+      "found": "Total must be more than zero"
+    },
+    {
+      "file_name": "bill_44.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_45.pdf",
+      "outcome": "TP",
+      "reason": "Same bill as bill_21.pdf",
+      "found": "Already sent as bill_21.pdf (sample)"
+    },
+    {
+      "file_name": "bill_46.pdf",
+      "outcome": "FP",
+      "reason": "",
+      "found": "Total is above the usual limit of 100,000"
+    },
+    {
+      "file_name": "bill_47.pdf",
+      "outcome": "FN",
+      "reason": "Same bill as bill_05.pdf, number typed differently",
+      "found": ""
+    },
+    {
+      "file_name": "bill_48.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    },
+    {
+      "file_name": "bill_49.pdf",
+      "outcome": "FN",
+      "reason": "Same bill as bill_08.pdf, number typed differently",
+      "found": ""
+    },
+    {
+      "file_name": "bill_50.pdf",
+      "outcome": "TN",
+      "reason": "",
+      "found": ""
+    }
+  ],
+  "precision": 0.9130434782608695,
+  "recall": 0.9130434782608695
+}

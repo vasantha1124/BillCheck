@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Upload bills{% endblock %}
+{% block style %}
+<style>
+  .drop { display: block; text-align: center; border: 2px dashed #34466a; border-radius: 12px; background: var(--card); padding: 48px 20px; margin-bottom: 18px; cursor: pointer; color: var(--soft); }
+  .drop strong { display: block; color: var(--text); font-size: 18px; margin-bottom: 4px; }
+  .drop.over, .drop:hover { border-color: var(--blue-text); background: var(--raised); }
+  .drop:focus-within { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+  .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .kind { max-width: 340px; margin-bottom: 18px; }
+  progress { width: 100%; height: 8px; accent-color: var(--blue); }
+</style>
+{% endblock %}
+{% block content %}
+<div class="top">
+  <div>
+    <h1>Upload bills</h1>
+    <p>PDF files only, up to 10 MB each: invoices, certificates, identity documents and application forms. You can select many at once.</p>
+  </div>
+</div>
+
+<div class="kind">
+  <label for="kind">Kind of document</label>
+  <select id="kind">
+    <option value="">Find out by itself</option>
+    {% for value, kind in doc_types.items() if value != "other" %}<option value="{{ value }}">{{ kind.label }}</option>{% endfor %}
+  </select>
+</div>
+
+<label class="drop" id="drop">
+  <input type="file" id="files" accept="application/pdf,.pdf" multiple>
+  <strong>Drop PDF documents here</strong>
+  or click to choose them from your computer
+</label>
+
+<section class="card" id="results" hidden>
+  <h2 id="summary" role="status"></h2>
+  <progress id="progress" value="0" max="1"></progress>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>File</th><th>Kind</th><th>Result</th><th>Problems found</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  const drop = document.getElementById("drop");
+  const input = document.getElementById("files");
+  const rows = document.getElementById("rows");
+  const summary = document.getElementById("summary");
+  const progress = document.getElementById("progress");
+  let busy = false;
+
+  function cell(row, content, className) {
+    const td = row.insertCell();
+    td.append(content);
+    if (className) td.className = className;
+    return td;
+  }
+
+  function addRow(name, result) {
+    const row = rows.insertRow();
+    cell(row, name);
+    cell(row, result.kind || "", "soft");
+    const tag = document.createElement("span");
+    tag.className = "tag " + (result.error ? "fail" : result.status);
+    tag.textContent = result.error ? "✕ Not uploaded" : (result.status === "VALID" ? "✓ " : "! ") + result.label;
+    cell(row, tag);
+    cell(row, result.error || result.problems.join("; ") || "None", "soft");
+    if (result.link) {
+      const link = document.createElement("a");
+      link.href = result.link;
+      link.textContent = "Open";
+      cell(row, link);
+    } else cell(row, "");
+  }
+
+  async function send(file) {
+    const form = new FormData();
+    form.append("bill", file);
+    form.append("doc_type", document.getElementById("kind").value);
+    try {
+      const reply = await fetch("{{ url_for('upload_one') }}", { method: "POST", body: form });
+      const result = await reply.json();
+      return reply.ok || result.error ? result : { error: "The server could not process this file" };
+    } catch {
+      return { error: "Could not reach the server. Is app.py still running?" };
+    }
+  }
+
+  async function uploadAll(files) {
+    // One at a time and in name order, so a repeated bill is compared with the first one.
+    files = [...files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    if (!files.length || busy) return;
+    busy = input.disabled = true;
+    rows.replaceChildren();
+    document.getElementById("results").hidden = false;
+    progress.max = files.length;
+    const count = { good: 0, review: 0, error: 0 };
+    for (const [index, file] of files.entries()) {
+      summary.textContent = `Checking ${index + 1} of ${files.length}`;
+      progress.value = index;
+      const result = await send(file);
+      count[result.error ? "error" : result.status === "VALID" ? "good" : "review"]++;
+      addRow(file.name, result);
+    }
+    progress.value = files.length;
+    summary.textContent = `Finished: ${count.good} good, ${count.review} to review` + (count.error ? `, ${count.error} not uploaded` : "");
+    busy = input.disabled = false;
+    input.value = "";
+  }
+
+  input.addEventListener("change", () => uploadAll(input.files));
+  for (const type of ["dragover", "dragleave", "drop"]) {
+    drop.addEventListener(type, event => {
+      event.preventDefault();
+      drop.classList.toggle("over", type === "dragover");
+      if (type === "drop") uploadAll(event.dataTransfer.files);
+    });
+  }
+</script>
+{% endblock %}

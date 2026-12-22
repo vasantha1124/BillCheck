@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% from "parts.html" import tag, bill_table with context %}
+{% block title %}Overview{% endblock %}
+{% block style %}
+<style>
+  .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .tile span { display: block; color: var(--soft); font-size: 14px; }
+  .tile strong { display: block; font-size: 29px; line-height: 1.3; font-weight: 640; }
+  .split { display: flex; gap: 2px; height: 24px; margin: 26px 0 20px; }
+  .split i { min-width: 5px; }
+  .split i:last-child { border-radius: 0 4px 4px 0; }
+  .key { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .key li { display: flex; align-items: center; gap: 9px; }
+  .key b { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .key small { color: var(--soft); font-size: 13px; width: 4em; text-align: right; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+  .bars { display: grid; grid-template-columns: minmax(0, auto) minmax(70px, 1fr); gap: 11px 14px; align-items: center; }
+  .bars div { display: flex; align-items: center; gap: 9px; font-variant-numeric: tabular-nums; }
+  .bars i { height: 14px; min-width: 4px; border-radius: 0 4px 4px 0; background: #338ced; }
+  .bars div:hover i { background: #6aabf1; }
+  #tip { position: fixed; z-index: 5; pointer-events: none; background: var(--raised); border: 1px solid #34466a; border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+  .heading { display: flex; justify-content: space-between; gap: 12px; }
+  .trend-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
+  .trend-top h2 { margin: 0; }
+  .trend-top select { width: auto; }
+  .info { background: none; border: 0; padding: 2px 6px; font: inherit; font-weight: 400; color: var(--blue-text); cursor: pointer; }
+  #trend { position: relative; height: 250px; }
+  #trend svg { display: block; width: 100%; height: 100%; }
+  #trend text { fill: var(--soft); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .trend-table { margin-top: 10px; }
+  .trend-table summary { cursor: pointer; color: var(--blue-text); }
+  @media (max-width: 1050px) { .tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
+</style>
+{% endblock %}
+{% block content %}
+<div class="top">
+  <div>
+    <h1>Document validation overview</h1>
+    <p>Every document (invoice, certificate, identity document or application form) is read, rewritten in one style, checked, and then saved or put aside for a person.</p>
+  </div>
+  <a class="button" href="{{ url_for('upload_page') }}">Upload bills</a>
+</div>
+
+{% if not total %}
+<div class="card empty">
+  <h2>No bills yet</h2>
+  <p>Upload one PDF document, or select many at once. The numbers and charts will appear here.</p>
+  <a class="button" href="{{ url_for('upload_page') }}">Upload your first bill</a>
+</div>
+{% else %}
+<div class="tiles">
+  <div class="tile"><span>Documents processed</span><strong>{{ total }}</strong></div>
+  <div class="tile"><span>Good bills</span><strong>{{ good }}</strong></div>
+  <div class="tile"><span>Needs review</span><strong>{{ review }}</strong></div>
+  <div class="tile"><span>Precision</span><strong>{{ accuracy.precision|percent if accuracy else "–" }}</strong></div>
+  <div class="tile"><span>Recall</span><strong>{{ accuracy.recall|percent if accuracy else "–" }}</strong></div>
+</div>
+<p class="soft">{% for kind, count in types.most_common() %}{{ count }} {{ (doc_types[kind].plural if count != 1 else doc_types[kind].label)|lower }}{{ ", " if not loop.last }}{% endfor %}</p>
+{% if not accuracy %}<p class="soft">Precision and recall have not been measured yet. <a href="{{ url_for('accuracy_page') }}">Measure them</a></p>{% endif %}
+
+<div class="two">
+  <section class="card">
+    <h2>Results</h2>
+    {% set groups = [("Good", good, "--good"), ("Needs review", review, "--warn"), ("Rejected", rejected, "--bad")] %}
+    <div class="split" aria-hidden="true">
+      {% for name, count, color in groups if count %}
+      <i style="flex: {{ count }}; background: var({{ color }})" data-tip="{{ name }}: {{ count }} of {{ total }} bills"></i>
+      {% endfor %}
+    </div>
+    <ul class="key">
+      {% for name, count, color in groups %}
+      <li><span class="dot" style="background: var({{ color }})"></span>{{ name }}<b>{{ count }}</b><small>{{ (count / total)|percent }}</small></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Which checks failed most</h2>
+    {% if problems %}
+    <div class="bars">
+      {% for name, count in problems %}
+      <span>{{ name }}</span>
+      <div data-tip="Failed on {{ count }} of {{ total }} bills"><i style="width: {{ (count / problems[0][1] * 82)|round(1) }}%"></i>{{ count }}</div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="soft">No bill has failed a check so far.</p>{% endif %}
+  </section>
+</div>
+
+{% if accuracy_points %}
+<section class="card">
+  <div class="trend-top">
+    <h2>Validation accuracy over time <button class="info" id="trend-info" aria-expanded="false" aria-controls="trend-help" aria-label="What is this?">ⓘ</button></h2>
+    <select id="trend-view" aria-label="Show accuracy by">
+      <option value="test">Every test</option>
+      <option value="day">Daily</option>
+      <option value="week">Weekly</option>
+    </select>
+  </div>
+  <p class="soft" id="trend-help" hidden>Accuracy is the share of sample bills the program decided correctly. Each accuracy test adds one point. Daily and Weekly show the last test of that day or week.</p>
+  <div id="trend"></div>
+  <p class="soft" id="trend-note" hidden>Only one point so far. <a href="{{ url_for('accuracy_page') }}">Measure again</a> to add the next one.</p>
+  <details class="trend-table">
+    <summary>Show as a table</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Tested</th><th class="number">Accuracy</th><th class="number">Precision</th><th class="number">Recall</th></tr></thead>
+      <tbody>{% for point in accuracy_points|reverse %}<tr><td>{{ point.when }}</td><td class="number">{{ "%.1f"|format(point.accuracy) }}%</td><td class="number">{{ point.precision }}</td><td class="number">{{ point.recall }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+</section>
+{% endif %}
+
+<section class="card">
+  <div class="heading"><h2>Recent documents</h2><a href="{{ url_for('bills_page') }}">See all bills</a></div>
+  {{ bill_table(recent) }}
+</section>
+<div id="tip" hidden></div>
+<script>
+  // Show a small note when the mouse is over a chart bar.
+  const tip = document.getElementById("tip");
+  document.querySelectorAll("[data-tip]").forEach(mark => {
+    mark.addEventListener("pointermove", event => {
+      tip.textContent = mark.dataset.tip;
+      tip.hidden = false;
+      tip.style.left = Math.min(event.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px";
+      tip.style.top = event.clientY + 16 + "px";
+    });
+    mark.addEventListener("pointerleave", () => tip.hidden = true);
+  });
+</script>
+{% if accuracy_points %}
+<script>
+  // Accuracy over time: a line chart drawn as SVG.
+  const tests = {{ accuracy_points|tojson }};
+  const trend = document.getElementById("trend");
+  const view = document.getElementById("trend-view");
+  const dayNumber = day => Date.parse(day) / 86400000;
+  const shortDay = number => new Date(number * 86400000).toLocaleDateString("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" });
+
+  function pointsToShow() {
+    if (view.value === "test") return tests.map((test, i) => ({ ...test, x: i }));
+    // Keep the last test of each day or week. Weeks start on Monday.
+    const last = new Map();
+    for (const test of tests) {
+      const day = dayNumber(test.day);
+      const x = view.value === "day" ? day : day - (day + 3) % 7;
+      last.set(x, { ...test, x });
+    }
+    return [...last.values()];
+  }
+
+  // A smooth line that never goes above or below the real points.
+  function smooth(p) {
+    const slope = p.slice(1).map((q, i) => (q[1] - p[i][1]) / (q[0] - p[i][0]));
+    const tangent = p.map((_, i) => {
+      const a = slope[i - 1], b = slope[i];
+      if (a === undefined || b === undefined) return a ?? b ?? 0;
+      return a * b <= 0 ? 0 : 2 * a * b / (a + b);
+    });
+    return p.slice(1).reduce((path, q, i) => {
+      const third = (q[0] - p[i][0]) / 3;
+      return path + `C${p[i][0] + third},${p[i][1] + tangent[i] * third} ${q[0] - third},${q[1] - tangent[i + 1] * third} ${q[0]},${q[1]}`;
+    }, `M${p[0][0]},${p[0][1]}`);
+  }
+
+  function drawTrend() {
+    const points = pointsToShow(), width = trend.clientWidth, height = trend.clientHeight;
+    const left = 46, right = width - 24, top = 14, bottom = height - 30;
+    // The scale starts at 80%, or lower if a result was lower.
+    const worst = Math.min(...points.map(p => p.accuracy));
+    const step = worst >= 80 ? 5 : worst >= 60 ? 10 : 20;
+    const floor = worst >= 80 ? 80 : Math.floor(worst / step) * step;
+    const high = value => bottom - (value - floor) / (100 - floor) * (bottom - top);
+    const first = points[0].x, span = points.at(-1).x - first;
+    const place = points.map(p => [span ? left + 14 + (p.x - first) / span * (right - left - 14) : (left + right) / 2, high(p.accuracy)]);
+    let svg = "", lastLabel = -Infinity;
+    for (let value = floor; value <= 100; value += step)
+      svg += `<line x1="${left}" x2="${right}" y1="${high(value)}" y2="${high(value)}" stroke="var(--line)"/><text x="${left - 9}" y="${high(value) + 4}" text-anchor="end">${value}%</text>`;
+    points.forEach((p, i) => {
+      if (place[i][0] - lastLabel < 62) return;  // no room, so skip this label
+      lastLabel = place[i][0];
+      svg += `<text x="${lastLabel}" y="${height - 8}" text-anchor="middle">${view.value === "test" ? "Test " + (i + 1) : shortDay(p.x)}</text>`;
+    });
+    if (place.length > 1) {
+      const line = smooth(place);
+      svg += `<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#338ced" stop-opacity=".28"/><stop offset="1" stop-color="#338ced" stop-opacity=".02"/></linearGradient></defs>
+        <path d="${line}L${place.at(-1)[0]},${bottom}L${place[0][0]},${bottom}Z" fill="url(#fade)"/>
+        <path d="${line}" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round"/>`;
+    }
+    svg += `<line id="trend-cross" y1="${top}" y2="${bottom}" stroke="var(--soft)" visibility="hidden"/>`;
+    for (const [x, y] of place) svg += `<circle cx="${x}" cy="${y}" r="5" fill="#338ced" stroke="var(--card)" stroke-width="2"/>`;
+    trend.innerHTML = `<svg role="img" aria-label="Line chart of accuracy. Latest: ${points.at(-1).accuracy.toFixed(1)}%. The table below has every value.">${svg}</svg>`;
+    document.getElementById("trend-note").hidden = tests.length > 1;
+
+    const dots = trend.querySelectorAll("circle"), cross = document.getElementById("trend-cross");
+    trend.onpointermove = event => {
+      const box = trend.getBoundingClientRect(), mouse = event.clientX - box.left;
+      let near = 0;
+      place.forEach((spot, i) => { if (Math.abs(spot[0] - mouse) < Math.abs(place[near][0] - mouse)) near = i; });
+      const p = points[near];
+      cross.setAttribute("x1", place[near][0]);
+      cross.setAttribute("x2", place[near][0]);
+      cross.setAttribute("visibility", "visible");
+      dots.forEach((dot, i) => dot.setAttribute("r", i === near ? 7 : 5));
+      tip.textContent = `${p.accuracy.toFixed(1)}% accuracy: ${p.right} of ${p.total} right. ${p.when}`;
+      tip.hidden = false;
+      tip.style.left = Math.max(8, Math.min(box.left + place[near][0] + 12, innerWidth - tip.offsetWidth - 8)) + "px";
+      tip.style.top = Math.max(8, box.top + place[near][1] - 44) + "px";
+    };
+    trend.onpointerleave = () => {
+      tip.hidden = true;
+      cross.setAttribute("visibility", "hidden");
+      dots.forEach(dot => dot.setAttribute("r", 5));
+    };
+  }
+
+  if (new Set(tests.map(test => test.day)).size > 1) view.value = "day";
+  view.addEventListener("change", drawTrend);
+  document.getElementById("trend-info").addEventListener("click", event => {
+    const help = document.getElementById("trend-help");
+    help.hidden = !help.hidden;
+    event.currentTarget.setAttribute("aria-expanded", !help.hidden);
+  });
+  new ResizeObserver(drawTrend).observe(trend);
+</script>
+{% endif %}
+{% endif %}
+{% endblock %}

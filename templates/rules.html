@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Rules{% endblock %}
+{% block style %}
+<style>
+  .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="top">
+  <div>
+    <h1>Rules</h1>
+    <p>What the program looks for in each kind of document, and the checks it runs. {{ doc_types[doc_type].plural }} get {{ rules|length }} checks.</p>
+  </div>
+</div>
+<nav class="kinds" aria-label="Kind of document">
+  {% for value, kind in doc_types.items() %}
+  <a class="button {{ '' if value == doc_type else 'plain' }}" href="{{ url_for('rules_page', type=value) }}" {% if value == doc_type %}aria-current="page"{% endif %}>{{ kind.plural }}</a>
+  {% endfor %}
+</nav>
+<section class="card">
+  <h2>Checks</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Check</th><th>Type</th><th>What it means</th></tr></thead>
+      <tbody>{% for code, name, kind, explanation in rules %}<tr><td>{{ name }}</td><td><span class="tag">{{ kind }}</span></td><td class="soft">{{ explanation }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+<section class="card">
+  <h2>Standard structure: {{ doc_types[doc_type].label|lower }}</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Detail</th><th>Needed?</th><th>Standard style</th><th>Words we look for on the document</th></tr></thead>
+      <tbody>
+      {% set styles = {"date": "2026-03-05 (year-month-day)", "amount": "1200.00", "code": "INV-0042", "name": "Ravi Stores",
+                       "text": "Python Programming", "email": "ravi.kumar@example.com", "phone": "+91 9848022338"} %}
+      {% for name, label, kind, required in schema %}
+        <tr><td>{{ label }}</td><td>{{ "Yes" if required else "Optional" }}</td><td class="nowrap">{{ styles[kind] }}</td><td class="soft">{{ labels.get(name, [])|join(", ") }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

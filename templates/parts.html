@@ -1,0 +1,25 @@
+{# Small pieces that several pages use. #}
+{% macro tag(status) %}<span class="tag {{ status }}">{{ {"VALID": "✓", "APPROVED": "✓", "NEEDS_REVIEW": "!", "REJECTED": "✕"}[status] }} {{ status_labels[status] }}</span>{% endmacro %}
+
+{% macro bill_table(bills) %}
+<div class="scroll">
+  <table>
+    <thead><tr><th>Number</th><th>Kind</th><th>From</th><th>Date</th><th class="number">Total</th><th>Status</th><th>Problem</th></tr></thead>
+    <tbody>
+    {% for bill in bills %}
+      {% set problems = problems_of(bill) %}
+      {% set shown = summary(bill) %}
+      <tr>
+        <td class="nowrap"><a href="{{ url_for('bill_page', document_id=bill.document_id) }}">{{ shown.number or bill.file_name }}</a></td>
+        <td class="nowrap">{{ doc_types[shown.type].label }}</td>
+        <td>{{ shown.party or "Not found" }}</td>
+        <td class="nowrap">{% if shown.date or shown.date_needed %}{{ shown.date|day }}{% else %}<span class="soft">–</span>{% endif %}</td>
+        <td class="number">{% if shown.has_amount %}{{ shown.amount|rupees }}{% else %}<span class="soft">–</span>{% endif %}</td>
+        <td>{{ tag(bill.status) }}</td>
+        <td class="soft">{% if problems %}{{ problems[0].problem }}{% if problems|length > 1 %}, and {{ problems|length - 1 }} more{% endif %}{% else %}None{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
