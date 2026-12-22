@@ -4,9 +4,10 @@
 {% block style %}
 <style>
   .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
-  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .tile { background: linear-gradient(180deg, rgba(44, 80, 77, .40), rgba(24, 48, 46, .34)); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); backdrop-filter: blur(10px); padding: 16px 18px; transition: border-color .2s; }
+  .tile:hover { border-color: var(--line-strong); }
   .tile span { display: block; color: var(--soft); font-size: 14px; }
-  .tile strong { display: block; font-size: 29px; line-height: 1.3; font-weight: 640; }
+  .tile strong { display: block; font-size: 36px; line-height: 1.3; font-weight: 300; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .split { display: flex; gap: 2px; height: 24px; margin: 26px 0 20px; }
   .split i { min-width: 5px; }
   .split i:last-child { border-radius: 0 4px 4px 0; }
@@ -17,9 +18,9 @@
   .dot { width: 11px; height: 11px; border-radius: 3px; flex: none; }
   .bars { display: grid; grid-template-columns: minmax(0, auto) minmax(70px, 1fr); gap: 11px 14px; align-items: center; }
   .bars div { display: flex; align-items: center; gap: 9px; font-variant-numeric: tabular-nums; }
-  .bars i { height: 14px; min-width: 4px; border-radius: 0 4px 4px 0; background: #338ced; }
-  .bars div:hover i { background: #6aabf1; }
-  #tip { position: fixed; z-index: 5; pointer-events: none; background: var(--raised); border: 1px solid #34466a; border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+  .bars i { height: 14px; min-width: 4px; border-radius: 0 4px 4px 0; background: var(--chart); }
+  .bars div:hover i { background: var(--chart-hover); }
+  #tip { position: fixed; z-index: 5; pointer-events: none; background: var(--card-solid); border: 1px solid var(--line-strong); box-shadow: var(--shadow); border-radius: 8px; padding: 6px 10px; font-size: 13px; }
   .heading { display: flex; justify-content: space-between; gap: 12px; }
   .trend-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
   .trend-top h2 { margin: 0; }
@@ -39,19 +40,19 @@
     <h1>Document validation overview</h1>
     <p>Every document (invoice, certificate, identity document or application form) is read, rewritten in one style, checked, and then saved or put aside for a person.</p>
   </div>
-  <a class="button" href="{{ url_for('upload_page') }}">Upload bills</a>
+  <a class="button" href="{{ url_for('upload_page') }}">Upload documents</a>
 </div>
 
 {% if not total %}
 <div class="card empty">
-  <h2>No bills yet</h2>
+  <h2>No documents yet</h2>
   <p>Upload one PDF document, or select many at once. The numbers and charts will appear here.</p>
-  <a class="button" href="{{ url_for('upload_page') }}">Upload your first bill</a>
+  <a class="button" href="{{ url_for('upload_page') }}">Upload your first document</a>
 </div>
 {% else %}
 <div class="tiles">
   <div class="tile"><span>Documents processed</span><strong>{{ total }}</strong></div>
-  <div class="tile"><span>Good bills</span><strong>{{ good }}</strong></div>
+  <div class="tile"><span>Good documents</span><strong>{{ good }}</strong></div>
   <div class="tile"><span>Needs review</span><strong>{{ review }}</strong></div>
   <div class="tile"><span>Precision</span><strong>{{ accuracy.precision|percent if accuracy else "–" }}</strong></div>
   <div class="tile"><span>Recall</span><strong>{{ accuracy.recall|percent if accuracy else "–" }}</strong></div>
@@ -65,7 +66,7 @@
     {% set groups = [("Good", good, "--good"), ("Needs review", review, "--warn"), ("Rejected", rejected, "--bad")] %}
     <div class="split" aria-hidden="true">
       {% for name, count, color in groups if count %}
-      <i style="flex: {{ count }}; background: var({{ color }})" data-tip="{{ name }}: {{ count }} of {{ total }} bills"></i>
+      <i style="flex: {{ count }}; background: var({{ color }})" data-tip="{{ name }}: {{ count }} of {{ total }} documents"></i>
       {% endfor %}
     </div>
     <ul class="key">
@@ -75,15 +76,15 @@
     </ul>
   </section>
   <section class="card">
-    <h2>Which checks failed most</h2>
+    <h2>Most common mistakes</h2>
     {% if problems %}
     <div class="bars">
       {% for name, count in problems %}
       <span>{{ name }}</span>
-      <div data-tip="Failed on {{ count }} of {{ total }} bills"><i style="width: {{ (count / problems[0][1] * 82)|round(1) }}%"></i>{{ count }}</div>
+      <div data-tip="Found in {{ count }} of {{ total }} documents"><i style="width: {{ (count / problems[0][1] * 82)|round(1) }}%"></i>{{ count }}</div>
       {% endfor %}
     </div>
-    {% else %}<p class="soft">No bill has failed a check so far.</p>{% endif %}
+    {% else %}<p class="soft">No document has failed a check so far.</p>{% endif %}
   </section>
 </div>
 
@@ -97,7 +98,7 @@
       <option value="week">Weekly</option>
     </select>
   </div>
-  <p class="soft" id="trend-help" hidden>Accuracy is the share of sample bills the program decided correctly. Each accuracy test adds one point. Daily and Weekly show the last test of that day or week.</p>
+  <p class="soft" id="trend-help" hidden>Accuracy is the share of sample documents the program decided correctly. Each accuracy test adds one point. Daily and Weekly show the last test of that day or week.</p>
   <div id="trend"></div>
   <p class="soft" id="trend-note" hidden>Only one point so far. <a href="{{ url_for('accuracy_page') }}">Measure again</a> to add the next one.</p>
   <details class="trend-table">
@@ -111,7 +112,7 @@
 {% endif %}
 
 <section class="card">
-  <div class="heading"><h2>Recent documents</h2><a href="{{ url_for('bills_page') }}">See all bills</a></div>
+  <div class="heading"><h2>Recent documents</h2><a href="{{ url_for('bills_page') }}">See all documents</a></div>
   {{ bill_table(recent) }}
 </section>
 <div id="tip" hidden></div>
@@ -183,12 +184,12 @@
     });
     if (place.length > 1) {
       const line = smooth(place);
-      svg += `<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#338ced" stop-opacity=".28"/><stop offset="1" stop-color="#338ced" stop-opacity=".02"/></linearGradient></defs>
+      svg += `<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cc9b0" stop-opacity=".30"/><stop offset="1" stop-color="#4cc9b0" stop-opacity=".02"/></linearGradient></defs>
         <path d="${line}L${place.at(-1)[0]},${bottom}L${place[0][0]},${bottom}Z" fill="url(#fade)"/>
-        <path d="${line}" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round"/>`;
+        <path d="${line}" fill="none" stroke="#4cc9b0" stroke-width="2" stroke-linejoin="round"/>`;
     }
     svg += `<line id="trend-cross" y1="${top}" y2="${bottom}" stroke="var(--soft)" visibility="hidden"/>`;
-    for (const [x, y] of place) svg += `<circle cx="${x}" cy="${y}" r="5" fill="#338ced" stroke="var(--card)" stroke-width="2"/>`;
+    for (const [x, y] of place) svg += `<circle cx="${x}" cy="${y}" r="5" fill="#4cc9b0" stroke="var(--card-solid)" stroke-width="2"/>`;
     trend.innerHTML = `<svg role="img" aria-label="Line chart of accuracy. Latest: ${points.at(-1).accuracy.toFixed(1)}%. The table below has every value.">${svg}</svg>`;
     document.getElementById("trend-note").hidden = tests.length > 1;
 

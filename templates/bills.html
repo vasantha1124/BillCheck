@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "parts.html" import bill_table with context %}
-{% block title %}Bills{% endblock %}
+{% block title %}Documents{% endblock %}
 {% block style %}
 <style>
   .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 18px; }
@@ -10,10 +10,10 @@
 {% block content %}
 <div class="top">
   <div>
-    <h1>Bills</h1>
+    <h1>Documents</h1>
     <p>Every uploaded document. Choose “Needs review” to see the ones waiting for a person.</p>
   </div>
-  <a class="button" href="{{ url_for('upload_page') }}">Upload bills</a>
+  <a class="button" href="{{ url_for('upload_page') }}">Upload documents</a>
 </div>
 
 <form class="filters" method="get">

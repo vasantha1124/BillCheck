@@ -32,8 +32,8 @@ To start it: `python app.py`, then open http://127.0.0.1:5000. To stop it: Ctrl 
 
 | Table name | Partition key | Sort key | Holds |
 |---|---|---|---|
-| ValidBills | document_id (String) | none | Good and approved bills |
-| ReviewBills | document_id (String) | none | Bills to review, and rejected bills |
+| ValidDocuments | document_id (String) | none | Good and approved documents |
+| ReviewDocuments | document_id (String) | none | Documents to review, and rejected documents |
 | AuditHistory | document_id (String) | event_id (String) | Every step, add only |
 
 ## The six objectives

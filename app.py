@@ -45,9 +45,9 @@ INDIA_TIME = timezone(timedelta(hours=5, minutes=30))
 
 # The standard structure of a bill: name, label on screen, kind of value, must it be there?
 SCHEMA = [
-    ("bill_no", "Bill number", "code", True),
+    ("bill_no", "Invoice number", "code", True),
     ("shop", "Shop name", "name", True),
-    ("bill_date", "Bill date", "date", True),
+    ("bill_date", "Invoice date", "date", True),
     ("due_date", "Due date", "date", False),
     ("subtotal", "Subtotal", "amount", False),
     ("tax", "Tax", "amount", False),
@@ -59,19 +59,19 @@ FIELD_KINDS = {name: kind for name, label, kind, required in SCHEMA}
 # Every check the program does: code, name, type, explanation.
 RULES = [
     ("READABLE", "PDF can be read", "Format", "The PDF must contain real text, not only a photo."),
-    ("MISSING_BILL_NO", "Bill number is present", "Mandatory", "Every bill needs a number."),
-    ("MISSING_SHOP", "Shop name is present", "Mandatory", "Every bill needs a shop name."),
-    ("MISSING_BILL_DATE", "Bill date is present", "Mandatory", "Every bill needs a date."),
-    ("MISSING_TOTAL", "Total is present", "Mandatory", "Every bill needs a total."),
-    ("INVALID_BILL_NO", "Bill number is well formed", "Format",
+    ("MISSING_BILL_NO", "Invoice number is present", "Mandatory", "Every invoice needs a number."),
+    ("MISSING_SHOP", "Shop name is present", "Mandatory", "Every invoice needs a shop name."),
+    ("MISSING_BILL_DATE", "Invoice date is present", "Mandatory", "Every invoice needs a date."),
+    ("MISSING_TOTAL", "Total is present", "Mandatory", "Every invoice needs a total."),
+    ("INVALID_BILL_NO", "Invoice number is well formed", "Format",
      "Letters, numbers, - and / only, with at least one number."),
     ("INVALID_DATE", "Dates are real", "Format", "A date like 45 March is not accepted. Day comes before month."),
     ("INVALID_AMOUNT", "Amounts are numbers", "Format", "Subtotal, tax and total must be numbers in rupees."),
-    ("TOTAL_NOT_POSITIVE", "Total is more than zero", "Business", "A bill for zero or less is a mistake."),
+    ("TOTAL_NOT_POSITIVE", "Total is more than zero", "Business", "An invoice for zero or less is a mistake."),
     ("TOTAL_MISMATCH", "Subtotal + tax = total", "Business", "A difference of up to 1 rupee is allowed for rounding."),
-    ("DUE_BEFORE_BILL", "Due date is after bill date", "Business", "Payment cannot be due before the bill was made."),
-    ("FUTURE_DATE", "Bill date is not in the future", "Business", "A bill cannot be dated after today."),
-    ("DUPLICATE_BILL", "Bill was not sent before", "Anomaly", "Same bill number from the same shop, or the same file."),
+    ("DUE_BEFORE_BILL", "Due date is after invoice date", "Business", "Payment cannot be due before the invoice was made."),
+    ("FUTURE_DATE", "Invoice date is not in the future", "Business", "An invoice cannot be dated after today."),
+    ("DUPLICATE_BILL", "Invoice was not sent before", "Anomaly", "Same invoice number from the same shop, or the same file."),
     ("UNUSUAL_AMOUNT", "Total is not unusually high", "Anomaly", f"Totals above Rs. {UNUSUAL_TOTAL:,} are put aside."),
 ]
 RULE_NAMES = {code: name for code, name, kind, explanation in RULES}
@@ -367,7 +367,7 @@ def check_bill(raw, clean, file_hash, earlier_bills):
         answers[code] = {"code": code, "name": RULE_NAMES[code], "result": result,
                          "problem": problem if result == "fail" else ""}
 
-    answer("READABLE", bool(raw), "No bill details could be read from this PDF")
+    answer("READABLE", bool(raw), "No details could be read from this PDF")
 
     # Mandatory details
     for name, label, kind, required in SCHEMA:
@@ -380,7 +380,7 @@ def check_bill(raw, clean, file_hash, earlier_bills):
         wrong = [f"{FIELD_LABELS[name]}: {raw[name]}" for name in written if clean[name] is None]
         answer(code, not wrong if written else None, f"{problem} ({', '.join(wrong)})")
 
-    format_check("INVALID_BILL_NO", "code", "Bill number is not well formed")
+    format_check("INVALID_BILL_NO", "code", "Invoice number is not well formed")
     format_check("INVALID_DATE", "date", "Not a real date")
     format_check("INVALID_AMOUNT", "amount", "Not a number")
 
@@ -396,9 +396,9 @@ def check_bill(raw, clean, file_hash, earlier_bills):
     # Dates are written year-month-day, so comparing the text also compares the dates.
     bill_date, due_date = clean["bill_date"], clean["due_date"]
     answer("DUE_BEFORE_BILL", due_date >= bill_date if bill_date and due_date else None,
-           "Due date is before the bill date")
+           "Due date is before the invoice date")
     today = datetime.now(INDIA_TIME).date().isoformat()
-    answer("FUTURE_DATE", bill_date <= today if bill_date else None, "Bill date is in the future")
+    answer("FUTURE_DATE", bill_date <= today if bill_date else None, "Invoice date is in the future")
 
     # Anomalies
     original = find_duplicate(clean, file_hash, earlier_bills)
@@ -607,8 +607,8 @@ class LocalStore:
 
     When we move to AWS, a second class with these same functions will use:
         uploads folder      -> S3 bucket
-        valid_bills.json    -> DynamoDB table ValidBills     (key: document_id)
-        review_bills.json   -> DynamoDB table ReviewBills    (key: document_id)
+        valid_bills.json    -> DynamoDB table ValidDocuments     (key: document_id)
+        review_bills.json   -> DynamoDB table ReviewDocuments    (key: document_id)
         audit_history.jsonl -> DynamoDB table AuditHistory   (keys: document_id, event_id)
         notify              -> SNS email
     """
@@ -847,7 +847,8 @@ def shared_values():
 def dashboard():
     bills = store.all_bills()
     statuses = Counter(bill["status"] for bill in bills)
-    problems = Counter(check["name"] for bill in bills for check in problems_of(bill))
+    # Count what went wrong ("Total missing"), not the name of the check ("Total is present").
+    problems = Counter(mistake_name(type_of(bill), check["code"]) for bill in bills for check in problems_of(bill))
     return render_template(
         "dashboard.html", total=len(bills), recent=bills[:6], problems=problems.most_common(7),
         accuracy_points=accuracy_points(),
@@ -916,7 +917,7 @@ def decide(document_id):
     with one_at_a_time:
         bill = store.get_bill(document_id) or abort(404)
         if bill["status"] != "NEEDS_REVIEW":
-            abort(409, "This bill already has a decision.")
+            abort(409, "This document already has a decision.")
         bill["status"] = choice
         bill["decision"] = {"note": note, "time": utc_now()}
         store.save_bill(bill)
@@ -958,7 +959,7 @@ def run_accuracy():
 @app.errorhandler(409)
 @app.errorhandler(413)
 def show_error(error):
-    message = {404: "This page or bill does not exist.",
+    message = {404: "This page or document does not exist.",
                413: "This file is too big. The limit is 10 MB."}.get(error.code, error.description)
     if request.path.startswith("/api/"):
         return jsonify(error=message), error.code
@@ -1091,7 +1092,7 @@ def desk_bill_page(document_id):
     bill = store.get_bill(document_id) or abort(404)
     message = ""
     if "checked" in request.args and bill["status"] == "NEEDS_REVIEW":
-        message = "Your changes are saved and the bill was checked again, but it still has a problem."
+        message = "Your changes are saved and the document was checked again, but it still has a problem."
     return show_desk(bill, message)
 
 
@@ -1112,7 +1113,7 @@ def desk_check_again(document_id):
     with one_at_a_time:
         bill = store.get_bill(document_id) or abort(404)
         if bill["status"] != "NEEDS_REVIEW":
-            abort(409, "This bill does not need review any more.")
+            abort(409, "This document does not need review any more.")
         if not note:
             return show_desk(bill, "Write how you know the correct value.", typed), 400
         changes = check_again(bill, typed, note)
@@ -1150,13 +1151,13 @@ def live_one():
     sample, file = request.form.get("sample"), request.files.get("bill")
     if sample:  # practice: nothing is saved
         if sample not in [row["file_name"] for row in practice_samples()]:
-            return jsonify(error="This sample bill does not exist"), 400
+            return jsonify(error="This sample document does not exist"), 400
         pdf_bytes = (SAMPLE_FOLDER / sample).read_bytes()
         start = time.perf_counter()
         bill, link = {"file_name": sample, **examine(pdf_bytes, [])}, None
     else:       # a real upload, the same as on the upload page
         if not file or not file.filename:
-            return jsonify(error="Choose a bill first"), 400
+            return jsonify(error="Choose a document first"), 400
         pdf_bytes = file.read()
         if not pdf_bytes.startswith(b"%PDF"):
             return jsonify(error="This is not a PDF file"), 400
@@ -1176,12 +1177,12 @@ def live_one():
 
 # The rules say what is right. These say what went wrong.
 MISTAKES = {
-    "READABLE": "PDF cannot be read", "MISSING_BILL_NO": "Bill number missing", "MISSING_SHOP": "Shop name missing",
-    "MISSING_BILL_DATE": "Bill date missing", "MISSING_TOTAL": "Total missing",
-    "INVALID_BILL_NO": "Bill number written wrongly", "INVALID_DATE": "Date is not real",
+    "READABLE": "PDF cannot be read", "MISSING_BILL_NO": "Invoice number missing", "MISSING_SHOP": "Shop name missing",
+    "MISSING_BILL_DATE": "Invoice date missing", "MISSING_TOTAL": "Total missing",
+    "INVALID_BILL_NO": "Invoice number written wrongly", "INVALID_DATE": "Date is not real",
     "INVALID_AMOUNT": "Amount is not a number", "TOTAL_NOT_POSITIVE": "Total is zero or less",
-    "TOTAL_MISMATCH": "Total does not add up", "DUE_BEFORE_BILL": "Due date before bill date",
-    "FUTURE_DATE": "Date is in the future", "DUPLICATE_BILL": "Same bill sent again",
+    "TOTAL_MISMATCH": "Total does not add up", "DUE_BEFORE_BILL": "Due date before invoice date",
+    "FUTURE_DATE": "Date is in the future", "DUPLICATE_BILL": "Same invoice sent again",
     "UNUSUAL_AMOUNT": "Unusually high total",
 }
 
@@ -1264,7 +1265,7 @@ def tuner_page():
 @app.get("/api/tuner")
 def tuner_data():
     if not (SAMPLE_FOLDER / "answers.csv").exists():
-        return jsonify(error="No sample bills found"), 404
+        return jsonify(error="No sample documents found"), 404
     return jsonify(rows=tuner_rows())
 
 

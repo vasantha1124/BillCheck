@@ -2,7 +2,7 @@
 {% block title %}Accuracy{% endblock %}
 {% block style %}
 <style>
-  .score { font-size: 44px; line-height: 1.15; font-weight: 650; }
+  .score { font-size: 46px; line-height: 1.15; font-weight: 300; letter-spacing: -.02em; }
   .grid4 th[scope=row] { color: var(--text); font-size: 15px; }
   .grid4 td b { font-size: 20px; margin-right: 6px; }
 </style>
@@ -20,7 +20,7 @@
   {% endif %}
 </div>
 {% if not has_samples %}
-<div class="card empty"><h2>No sample bills found</h2><p>Run “python make_samples.py” in the terminal to create them, then reload this page.</p></div>
+<div class="card empty"><h2>No sample documents found</h2><p>Run “python make_samples.py” in the terminal to create them, then reload this page.</p></div>
 {% elif not result %}
 <div class="card empty"><h2>Not measured yet</h2><p>Click “Measure accuracy” to test the program on the sample documents.</p></div>
 {% else %}

@@ -328,8 +328,8 @@ def main():
         reasons[number] = reason
 
     # Something is missing
-    damage(4, "Bill number is missing", bill_no="")
-    damage(17, "Bill number is missing", bill_no="")
+    damage(4, "Invoice number is missing", bill_no="")
+    damage(17, "Invoice number is missing", bill_no="")
     damage(6, "Shop name is missing", shop="")
     damage(23, "Shop name is missing", shop="")
     damage(9, "Date is missing", bill_date="")
@@ -344,21 +344,21 @@ def main():
     damage(15, "Total does not add up", total="Rs. 500.00")
     damage(26, "Total does not add up", total="Rs. 99,000.00")
     damage(38, "Total does not add up", total="Rs. 7,777.00")
-    damage(19, "Due date is before the bill date", due_date="01/01/2026")
-    damage(41, "Due date is before the bill date", due_date="02/01/2026")
+    damage(19, "Due date is before the invoice date", due_date="01/01/2026")
+    damage(41, "Due date is before the invoice date", due_date="02/01/2026")
     damage(35, "Date is in the future", bill_date="15 August 2031", due_date="15 September 2031")
     damage(43, "Total is zero", subtotal="Rs. 0.00", tax="Rs. 0.00", total="Rs. 0.00")
     # The same bill sent twice
     for copy, original in [(24, 2), (45, 21)]:
         bills[copy] = dict(bills[original])
-        reasons[copy] = f"Same bill as bill_{original:02d}.pdf"
+        reasons[copy] = f"Same invoice as bill_{original:02d}.pdf"
     # An order far too big to be real
     big_order(bills[37], 9000)
     reasons[37] = "Quantity typed wrongly, amount is far too high"
     # Hard cases: simple rules are expected to struggle with these.
     for copy, original in [(47, 5), (49, 8)]:  # sent twice, but the number is typed differently
         bills[copy] = dict(bills[original], bill_no=bills[original]["bill_no"].replace("-", ""))
-        reasons[copy] = f"Same bill as bill_{original:02d}.pdf, number typed differently"
+        reasons[copy] = f"Same invoice as bill_{original:02d}.pdf, number typed differently"
     big_order(bills[31], 90)   # real large orders: nothing is wrong with them
     big_order(bills[46], 120)
 

@@ -2,7 +2,7 @@ file_name,is_bad,reason,doc_type
 bill_01.pdf,no,,invoice
 bill_02.pdf,no,,invoice
 bill_03.pdf,no,,invoice
-bill_04.pdf,yes,Bill number is missing,invoice
+bill_04.pdf,yes,Invoice number is missing,invoice
 bill_05.pdf,no,,invoice
 bill_06.pdf,yes,Shop name is missing,invoice
 bill_07.pdf,no,,invoice
@@ -15,14 +15,14 @@ bill_13.pdf,yes,45 March does not exist,invoice
 bill_14.pdf,no,,invoice
 bill_15.pdf,yes,Total does not add up,invoice
 bill_16.pdf,no,,invoice
-bill_17.pdf,yes,Bill number is missing,invoice
+bill_17.pdf,yes,Invoice number is missing,invoice
 bill_18.pdf,no,,invoice
-bill_19.pdf,yes,Due date is before the bill date,invoice
+bill_19.pdf,yes,Due date is before the invoice date,invoice
 bill_20.pdf,yes,Total is not a number,invoice
 bill_21.pdf,no,,invoice
 bill_22.pdf,no,,invoice
 bill_23.pdf,yes,Shop name is missing,invoice
-bill_24.pdf,yes,Same bill as bill_02.pdf,invoice
+bill_24.pdf,yes,Same invoice as bill_02.pdf,invoice
 bill_25.pdf,no,,invoice
 bill_26.pdf,yes,Total does not add up,invoice
 bill_27.pdf,no,,invoice
@@ -39,15 +39,15 @@ bill_37.pdf,yes,"Quantity typed wrongly, amount is far too high",invoice
 bill_38.pdf,yes,Total does not add up,invoice
 bill_39.pdf,no,,invoice
 bill_40.pdf,no,,invoice
-bill_41.pdf,yes,Due date is before the bill date,invoice
+bill_41.pdf,yes,Due date is before the invoice date,invoice
 bill_42.pdf,no,,invoice
 bill_43.pdf,yes,Total is zero,invoice
 bill_44.pdf,no,,invoice
-bill_45.pdf,yes,Same bill as bill_21.pdf,invoice
+bill_45.pdf,yes,Same invoice as bill_21.pdf,invoice
 bill_46.pdf,no,,invoice
-bill_47.pdf,yes,"Same bill as bill_05.pdf, number typed differently",invoice
+bill_47.pdf,yes,"Same invoice as bill_05.pdf, number typed differently",invoice
 bill_48.pdf,no,,invoice
-bill_49.pdf,yes,"Same bill as bill_08.pdf, number typed differently",invoice
+bill_49.pdf,yes,"Same invoice as bill_08.pdf, number typed differently",invoice
 bill_50.pdf,no,,invoice
 cert_01.pdf,no,,certificate
 cert_02.pdf,no,,certificate

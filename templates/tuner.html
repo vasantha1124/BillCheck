@@ -2,7 +2,7 @@
 {% block title %}Rule tuner{% endblock %}
 {% block style %}
 <style>
-  .score { font-size: 44px; line-height: 1.15; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .score { font-size: 46px; line-height: 1.15; font-weight: 300; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .limit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; align-items: baseline; }
   .limit output { font-size: 24px; font-weight: 640; font-variant-numeric: tabular-nums; }
   input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--blue); height: 32px; }
@@ -17,7 +17,7 @@
   </div>
 </div>
 {% if not has_samples %}
-<div class="card empty"><h2>No sample bills found</h2><p>Run “python make_samples.py” in the terminal to create them, then reload this page.</p></div>
+<div class="card empty"><h2>No sample documents found</h2><p>Run “python make_samples.py” in the terminal to create them, then reload this page.</p></div>
 {% else %}
 <p id="loading" role="status">Reading the sample documents. This takes a few seconds…</p>
 <div id="tuner" hidden>
@@ -61,7 +61,7 @@
     get("wrong-title").textContent = `${mistakes.length} mistake${mistakes.length === 1 ? "" : "s"} with this limit`;
     get("wrong").replaceChildren(...mistakes.map(bill => {
       const row = document.createElement("tr");
-      for (const text of [bill.file_name, bill.bad ? "Missed a bad bill" : "False alarm",
+      for (const text of [bill.file_name, bill.bad ? "Missed a bad document" : "False alarm",
                           bill.total === null ? "Not found" : rupees(bill.total), bill.reason || "Nothing is wrong"])
         row.insertCell().textContent = text;
       row.cells[2].className = "number";

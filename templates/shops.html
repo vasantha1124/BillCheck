@@ -6,10 +6,10 @@
   .shops { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
   .shop { margin: 0; }
   .shop h2 { margin-bottom: 10px; font-size: 17px; overflow-wrap: anywhere; }
-  .share { font-size: 32px; line-height: 1.2; font-weight: 640; }
+  .share { font-size: 34px; line-height: 1.2; font-weight: 300; letter-spacing: -.02em; }
   .share small { font-size: 14px; font-weight: 400; color: var(--soft); }
   .meter { height: 10px; border-radius: 4px; background: var(--raised); margin: 10px 0 16px; overflow: hidden; }
-  .meter i { display: block; height: 100%; background: #338ced; border-radius: 0 4px 4px 0; }
+  .meter i { display: block; height: 100%; background: var(--chart); border-radius: 0 4px 4px 0; }
   dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 0 0 12px; }
   dt { color: var(--soft); }
   dd { margin: 0; text-align: right; }
@@ -17,7 +17,7 @@
 {% endblock %}
 {% block content %}
 {% set kind = doc_types[doc_type] %}
-{% set noun = "bills" if doc_type == "invoice" else "documents" %}
+{% set noun = "invoices" if doc_type == "invoice" else "documents" %}
 <div class="top">
   <div>
     <h1>Shop reports</h1>
@@ -47,6 +47,6 @@
 </div>
 {% else %}
 <div class="card empty"><h2>No {{ kind.plural|lower }} yet</h2><p>A report appears here after you upload {{ kind.plural|lower }}.</p>
-  <a class="button" href="{{ url_for('upload_page') }}">Upload bills</a></div>
+  <a class="button" href="{{ url_for('upload_page') }}">Upload documents</a></div>
 {% endif %}
 {% endblock %}
