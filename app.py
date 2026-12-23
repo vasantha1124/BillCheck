@@ -7,7 +7,7 @@
 #   PART 2  READ      get the details out of the PDF
 #   PART 3  REWRITE   put every detail in one standard style
 #   PART 4  CHECK     look for problems
-#   PART 5  SAVE      local files today, AWS later (only this part changes)
+#   PART 5  SAVE      local files on your laptop, AWS (Boto3) on EC2
 #   PART 6  PROCESS   run parts 2 to 5 for one bill
 #   PART 7  ACCURACY  precision and recall
 #   PART 8  WEB PAGES
@@ -37,6 +37,14 @@ from flask import Flask, abort, jsonify, redirect, render_template, request, sen
 BASE = Path(__file__).resolve().parent
 DATA_FOLDER = Path(os.environ.get("BILL_DATA_FOLDER", BASE / "data"))
 SAMPLE_FOLDER = BASE / "sample_bills"
+
+# Where to save. On your laptop: the "data" folder. On EC2 we start the website with STORE=aws.
+STORE = os.environ.get("STORE", "local").lower()
+AWS_REGION = os.environ.get("AWS_REGION", "ap-south-1")              # Mumbai
+S3_BUCKET = os.environ.get("S3_BUCKET", "doccheck-documents-48213")
+SNS_TOPIC_NAME = "doccheck-alerts"
+SNS_TOPIC_ARN = os.environ.get("SNS_TOPIC_ARN")                     # worked out by itself if not given
+VALID_TABLE, REVIEW_TABLE, HISTORY_TABLE = "ValidDocuments", "ReviewDocuments", "AuditHistory"
 
 UNUSUAL_TOTAL = Decimal("100000")   # totals above this are put aside
 ROUNDING_ALLOWED = Decimal("1.00")  # shops often round the total to the nearest rupee
@@ -603,15 +611,7 @@ def run_checks(doc_type, raw, clean, file_hash, earlier_bills):
 # ---------------------------------------------------------------- PART 5: SAVE
 
 class LocalStore:
-    """Keeps everything in the "data" folder on this computer.
-
-    When we move to AWS, a second class with these same functions will use:
-        uploads folder      -> S3 bucket
-        valid_bills.json    -> DynamoDB table ValidDocuments     (key: document_id)
-        review_bills.json   -> DynamoDB table ReviewDocuments    (key: document_id)
-        audit_history.jsonl -> DynamoDB table AuditHistory   (keys: document_id, event_id)
-        notify              -> SNS email
-    """
+    """Keeps everything in the "data" folder on this computer. AwsStore below does the same jobs in AWS."""
 
     def __init__(self, folder):
         self.folder = folder
@@ -704,14 +704,146 @@ class LocalStore:
         return [last] if last else []
 
     def notify(self, message):
-        app.logger.warning("ALERT: %s", message)  # shown in the terminal for now
+        app.logger.warning("ALERT: %s", message)  # shown in the terminal
+
+
+class AwsStore:
+    """The same jobs as LocalStore, but in AWS. Used on EC2 (STORE=aws). Boto3 is the Python library for AWS.
+        original PDF files       -> S3 bucket, folder uploads/
+        accuracy results         -> S3 bucket, folder accuracy/
+        good and approved        -> DynamoDB table ValidDocuments   (key: document_id)
+        to review, and rejected  -> DynamoDB table ReviewDocuments  (key: document_id)
+        every step               -> DynamoDB table AuditHistory     (keys: document_id, event_id)
+        alerts                   -> SNS topic doccheck-alerts, which emails you
+    No password or access key is written here. On EC2, Boto3 uses the IAM role doccheck-ec2-role."""
+
+    def __init__(self, region, bucket, topic_arn=None):
+        import boto3  # only needed on AWS, so the laptop version works without it
+        from boto3.dynamodb.conditions import Key
+        from botocore.config import Config
+
+        config = Config(region_name=region, retries={"mode": "adaptive", "max_attempts": 10})
+        dynamodb = boto3.resource("dynamodb", config=config)
+        self.tables = {"valid": dynamodb.Table(VALID_TABLE), "review": dynamodb.Table(REVIEW_TABLE)}
+        self.history_table = dynamodb.Table(HISTORY_TABLE)
+        self.key = Key
+        self.s3 = boto3.client("s3", config=config)
+        self.bucket = bucket
+        self.sns = boto3.client("sns", config=config)
+        if not topic_arn:  # work it out from the account number, so nobody has to type it in
+            account = boto3.client("sts", config=config).get_caller_identity()["Account"]
+            topic_arn = f"arn:aws:sns:{region}:{account}:{SNS_TOPIC_NAME}"
+        self.topic_arn = topic_arn
+
+    # --- DynamoDB does not accept Python floats, so numbers go in as Decimal and come back as int or float ---
+    @staticmethod
+    def _to_aws(value):
+        return json.loads(json.dumps(value), parse_float=Decimal)
+
+    @staticmethod
+    def _from_aws(value):
+        if isinstance(value, list):
+            return [AwsStore._from_aws(item) for item in value]
+        if isinstance(value, dict):
+            return {key: AwsStore._from_aws(item) for key, item in value.items()}
+        if isinstance(value, Decimal):
+            return int(value) if value == value.to_integral_value() else float(value)
+        return value
+
+    def _every(self, ask, **arguments):
+        """Scan and Query give at most 1 MB at a time, so keep asking until everything is read."""
+        items = []
+        while True:
+            page = ask(**arguments)
+            items += page["Items"]
+            if "LastEvaluatedKey" not in page:
+                return [self._from_aws(item) for item in items]
+            arguments["ExclusiveStartKey"] = page["LastEvaluatedKey"]
+
+    # --- documents ("valid" or "review" table) ---
+    def save_bill(self, bill):
+        table = "valid" if bill["status"] in ("VALID", "APPROVED") else "review"
+        other = "review" if table == "valid" else "valid"
+        self.tables[table].put_item(Item=self._to_aws(bill))
+        # An approved document moves from one table to the other.
+        self.tables[other].delete_item(Key={"document_id": bill["document_id"]})
+
+    def get_bill(self, document_id):
+        for name in ("valid", "review"):
+            item = self.tables[name].get_item(Key={"document_id": document_id}, ConsistentRead=True).get("Item")
+            if item:
+                return self._from_aws(item)
+        return None
+
+    def all_bills(self):
+        bills = {}
+        for name in ("review", "valid"):
+            for bill in self._every(self.tables[name].scan, ConsistentRead=True):
+                bills[bill["document_id"]] = bill
+        return sorted(bills.values(), key=lambda bill: bill["uploaded_at"], reverse=True)
+
+    # --- audit history: add and read only. The IAM role also forbids changing or deleting. ---
+    def add_history(self, document_id, action, detail):
+        now = utc_now()
+        event = {"document_id": document_id, "event_id": f"{now}#{uuid.uuid4().hex[:6]}",
+                 "time": now, "action": action, "detail": detail}
+        # Never write over a line that is already there: the history can only grow.
+        self.history_table.put_item(Item=event, ConditionExpression="attribute_not_exists(event_id)")
+
+    def history(self, document_id=None):
+        if document_id:
+            events = self._every(self.history_table.query, ConsistentRead=True,
+                                 KeyConditionExpression=self.key("document_id").eq(document_id))
+        else:
+            events = self._every(self.history_table.scan, ConsistentRead=True)
+        return sorted(events, key=lambda event: event["event_id"])  # event_id starts with the time
+
+    # --- original PDF files ---
+    def save_file(self, document_id, pdf_bytes):
+        self.s3.put_object(Bucket=self.bucket, Key=f"uploads/{document_id}.pdf", Body=pdf_bytes,
+                           ContentType="application/pdf")
+
+    def read_file(self, document_id):
+        return self.s3.get_object(Bucket=self.bucket, Key=f"uploads/{document_id}.pdf")["Body"].read()
+
+    # --- accuracy results, kept as small JSON files in S3 ---
+    def _read_json(self, key, empty):
+        try:
+            return json.loads(self.s3.get_object(Bucket=self.bucket, Key=key)["Body"].read())
+        except self.s3.exceptions.NoSuchKey:
+            return empty
+
+    def _write_json(self, key, value):
+        self.s3.put_object(Bucket=self.bucket, Key=key, Body=json.dumps(value).encode("utf-8"),
+                           ContentType="application/json")
+
+    def save_accuracy(self, result):
+        tests = self.accuracy_history() + [{key: value for key, value in result.items() if key != "rows"}]
+        self._write_json("accuracy/history.json", tests)
+        self._write_json("accuracy/last.json", result)
+
+    def last_accuracy(self):
+        return self._read_json("accuracy/last.json", None)
+
+    def accuracy_history(self):
+        """Every accuracy test so far, oldest first."""
+        return self._read_json("accuracy/history.json", [])
+
+    # --- email alert through SNS ---
+    def notify(self, message):
+        app.logger.warning("ALERT: %s", message)
+        try:
+            self.sns.publish(TopicArn=self.topic_arn, Subject="DocCheck: a document needs review",
+                             Message=f"{message}\n\nOpen the Review desk on the DocCheck website to look at it.")
+        except Exception as error:  # a problem with the email must never stop an upload
+            app.logger.error("Could not send the email alert: %s", error)
 
 
 def utc_now():
     return datetime.now(timezone.utc).isoformat(timespec="microseconds")
 
 
-store = LocalStore(DATA_FOLDER)
+store = AwsStore(AWS_REGION, S3_BUCKET, SNS_TOPIC_ARN) if STORE == "aws" else LocalStore(DATA_FOLDER)
 one_at_a_time = threading.Lock()  # so two uploads cannot overwrite each other's results
 
 
@@ -1285,5 +1417,5 @@ def accuracy_points():
 
 
 if __name__ == "__main__":
-    # 127.0.0.1 means only this computer can open the website.
-    app.run(host="127.0.0.1", port=5000, use_reloader=True)
+    # 127.0.0.1 means only this computer can open the website. On EC2 we use HOST=0.0.0.0.
+    app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "5000")), use_reloader=True)
