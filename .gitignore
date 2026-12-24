@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DocCheck: uploaded documents and results stay on the laptop (and in AWS), not on GitHub.
+data/
