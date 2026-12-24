@@ -224,3 +224,6 @@ __marimo__/
 
 # DocCheck: uploaded documents and results stay on the laptop (and in AWS), not on GitHub.
 data/
+# DocCheck login: user accounts and the cookie key stay on each computer, never on GitHub.
+users.json
+.secret_key

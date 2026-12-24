@@ -99,7 +99,14 @@
   .empty { text-align: center; padding: 46px 20px; }
   .empty p { margin: 0 auto 18px; color: var(--soft); max-width: 52ch; }
 
+  .frame.alone { grid-template-columns: minmax(0, 1fr); }
+  .frame.alone main { margin: 0 auto; }
+  .logout { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .logout .link { width: 100%; background: none; border: 0; font: inherit; cursor: pointer; text-align: left; }
+  .logout small { margin-left: auto; color: var(--soft); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
+
   @media (max-width: 860px) {
+    .logout { margin: 0 0 0 8px; padding: 0 0 0 8px; border-top: 0; border-left: 1px solid var(--line); }
     .frame { display: block; }
     .side { border-right: 0; border-bottom: 1px solid var(--line); padding: 14px 16px 10px; }
     .brand { padding: 0 0 10px; }
@@ -114,7 +121,9 @@
 {% block style %}{% endblock %}
 </head>
 <body>
-<div class="frame">
+{% set alone = request.endpoint in ("login_page", "login_submit") %}
+<div class="frame{{ ' alone' if alone }}">
+  {% if not alone %}
   <header class="side">
     <nav aria-label="Main">
       {% set here = request.endpoint %}
@@ -140,8 +149,14 @@
       <a class="link {{ 'here' if here == endpoint or (endpoint == 'desk_page' and here in ('desk_bill_page', 'desk_check_again')) }}" {% if here == endpoint %}aria-current="page"{% endif %} href="{{ url_for(endpoint) }}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg>{{ label }}</a>
       {% endfor %}
+      {% if session.user %}
+      <form class="logout" method="post" action="{{ url_for('logout') }}">
+        <button class="link" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>Log out <small>{{ session.user }}</small></button>
+      </form>
+      {% endif %}
     </nav>
   </header>
+  {% endif %}
   <main>{% block content scoped %}{% endblock %}</main>
 </div>
 </body>

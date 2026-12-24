@@ -12,13 +12,14 @@
   <h2>{{ "Newest 300 of " ~ total if total > 300 else total }} entries</h2>
   <div class="scroll">
     <table>
-      <thead><tr><th>Time</th><th>Document</th><th>Step</th><th>Detail</th></tr></thead>
+      <thead><tr><th>Time</th><th>Document</th><th>Step</th><th>By</th><th>Detail</th></tr></thead>
       <tbody>
       {% for event in events %}
         <tr>
           <td class="nowrap soft">{{ event.time|when }}</td>
           <td class="nowrap">{% if event.document_id in names %}<a href="{{ url_for('bill_page', document_id=event.document_id) }}">{{ names[event.document_id] }}</a>{% else %}{{ event.document_id }}{% endif %}</td>
           <td>{{ event.action|capitalize }}</td>
+          <td class="nowrap soft">{{ event.user or "–" }}</td>
           <td>{{ event.detail }}</td>
         </tr>
       {% endfor %}

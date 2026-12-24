@@ -36,7 +36,7 @@
 </section>
 {% elif bill.decision %}
 <section class="card">
-  <h2>{{ status_labels[bill.status] }} by a person</h2>
+  <h2>{{ status_labels[bill.status] }} by {{ bill.decision.by or "a person" }}</h2>
   <div>{{ bill.decision.note }}</div>
   <span class="soft">{{ bill.decision.time|when }}</span>
 </section>
@@ -84,7 +84,7 @@
     <h2>History of this document</h2>
     <ol class="steps">
       {% for event in events %}
-      <li>{{ event.action|capitalize }}: {{ event.detail }}<small>{{ event.time|when }}</small></li>
+      <li>{{ event.action|capitalize }}: {{ event.detail }}<small>{{ event.time|when }}{% if event.user %} · {{ event.user }}{% endif %}</small></li>
       {% endfor %}
     </ol>
   </section>

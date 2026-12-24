@@ -19,7 +19,9 @@ import io
 import json
 import os
 import re
+import secrets
 import string
+import sys
 import threading
 import time
 import uuid
@@ -30,7 +32,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import pdfplumber
-from flask import Flask, abort, jsonify, redirect, render_template, request, send_file, url_for
+from flask import (Flask, abort, has_request_context, jsonify, redirect, render_template, request, send_file,
+                   session, url_for)
+from werkzeug.security import check_password_hash, generate_password_hash
 
 # ---------------------------------------------------------------- PART 1: SETTINGS
 
@@ -663,6 +667,8 @@ class LocalStore:
         now = utc_now()
         event = {"document_id": document_id, "event_id": f"{now}#{uuid.uuid4().hex[:6]}",
                  "time": now, "action": action, "detail": detail}
+        if current_user():
+            event["user"] = current_user()  # who did it, when login is on
         with open(self.folder / "audit_history.jsonl", "a", encoding="utf-8") as file:
             file.write(json.dumps(event, ensure_ascii=False) + "\n")
 
@@ -787,6 +793,8 @@ class AwsStore:
         now = utc_now()
         event = {"document_id": document_id, "event_id": f"{now}#{uuid.uuid4().hex[:6]}",
                  "time": now, "action": action, "detail": detail}
+        if current_user():
+            event["user"] = current_user()  # who did it, when login is on
         # Never write over a line that is already there: the history can only grow.
         self.history_table.put_item(Item=event, ConditionExpression="attribute_not_exists(event_id)")
 
@@ -949,6 +957,130 @@ def only_from_our_own_pages():
             abort(403)
 
 
+# --- Login. It is on when at least one user exists (on EC2). The laptop has none, so there it is off. ---
+# Users are made on the server with:  python app.py add-user NAME   (the password is stored scrambled)
+USERS_FILE = Path(os.environ.get("USERS_FILE", BASE / "users.json"))
+OPEN_PAGES = {"login_page", "login_submit", "logout"}
+failed_logins = {}  # internet address -> (wrong tries, time of the first one)
+
+
+def load_users():
+    try:
+        return json.loads(USERS_FILE.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+
+
+def login_is_on():
+    return bool(load_users())
+
+
+def current_user():
+    """The name of the person logged in, or None (no login, or not inside a web request)."""
+    return session.get("user") if has_request_context() else None
+
+
+def secret_key():
+    """Signs the login cookie. Made once and kept in a file next to app.py (never on GitHub)."""
+    if os.environ.get("SECRET_KEY"):
+        return os.environ["SECRET_KEY"]
+    path = Path(os.environ.get("SECRET_KEY_FILE", BASE / ".secret_key"))
+    if not path.exists():
+        path.write_text(secrets.token_hex(32), encoding="utf-8")
+    return path.read_text(encoding="utf-8").strip()
+
+
+app.secret_key = secret_key()
+app.config.update(PERMANENT_SESSION_LIFETIME=timedelta(hours=12), SESSION_COOKIE_SAMESITE="Lax",
+                  SESSION_COOKIE_HTTPONLY=True)
+
+
+def safe_next(target):
+    """Go back to the page the person wanted, but only to a page of this website."""
+    if target and target.startswith("/") and not target.startswith("//") and "\\" not in target:
+        return target
+    return url_for("dashboard")
+
+
+@app.before_request
+def ask_for_login():
+    if request.endpoint in OPEN_PAGES or not login_is_on() or current_user() in load_users():
+        return None
+    if request.path.startswith("/api/"):
+        return jsonify(error="Please log in again, then try once more."), 401
+    wanted = request.full_path if request.query_string else request.path
+    return redirect(url_for("login_page", next=wanted))
+
+
+@app.get("/login")
+def login_page():
+    if not login_is_on():
+        return redirect(url_for("dashboard"))
+    return render_template("login.html", next=safe_next(request.args.get("next")), username="", message="")
+
+
+@app.post("/login")
+def login_submit():
+    address = request.remote_addr or "?"
+    tries, since = failed_logins.get(address, (0, 0.0))
+    if time.time() - since > 300:  # wrong tries are forgotten after 5 minutes
+        tries, since = 0, time.time()
+    name = request.form.get("username", "").strip().lower()[:30]
+    wanted = safe_next(request.form.get("next"))
+    if tries >= 5:
+        return render_template("login.html", next=wanted, username=name,
+                               message="Too many wrong tries. Wait 5 minutes, then try again."), 429
+    users = load_users()
+    if name in users and check_password_hash(users[name], request.form.get("password", "")):
+        failed_logins.pop(address, None)
+        session.clear()
+        session["user"] = name
+        session.permanent = True
+        return redirect(wanted)
+    failed_logins[address] = (tries + 1, since)
+    time.sleep(1)  # makes guessing many passwords slow
+    return render_template("login.html", next=wanted, username=name, message="Wrong username or password."), 401
+
+
+@app.post("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("login_page") if login_is_on() else url_for("dashboard"))
+
+
+def manage_users(arguments):
+    """python app.py add-user NAME  |  python app.py remove-user NAME  |  python app.py users"""
+    import getpass
+    users = load_users()
+    command = arguments[0]
+    name = arguments[1].strip().lower() if len(arguments) > 1 else ""
+    if command == "users":
+        print("\n".join(sorted(users)) or "No users yet, so the login page is off.")
+        return
+    if command not in ("add-user", "remove-user"):
+        sys.exit("Use one of:  python app.py add-user NAME   python app.py remove-user NAME   python app.py users")
+    if not re.fullmatch(r"[a-z0-9_.-]{3,30}", name):
+        sys.exit(f"Give a name of 3 to 30 small letters or numbers, for example:  python app.py {command} vasantha")
+    if command == "add-user":
+        password = getpass.getpass(f"New password for {name} (at least 8 characters; nothing shows while you type): ")
+        if len(password) < 8:
+            sys.exit("That password is too short. Nothing was saved.")
+        if getpass.getpass("Type the same password again: ") != password:
+            sys.exit("The two passwords are not the same. Nothing was saved.")
+        users[name] = generate_password_hash(password)
+        done = f"{name} can log in now."
+    else:
+        if users.pop(name, None) is None:
+            sys.exit(f"There is no user called {name}.")
+        done = f"{name} was removed." + ("" if users else " No users are left, so the login page is off.")
+    USERS_FILE.write_text(json.dumps(users, indent=2), encoding="utf-8")
+    try:
+        os.chmod(USERS_FILE, 0o600)  # only the owner of the file may read it
+    except OSError:
+        pass
+    print(done)
+
+
 @app.template_filter("when")
 def show_time(value):
     return datetime.fromisoformat(value).astimezone(INDIA_TIME).strftime("%d %b %Y, %I:%M %p")
@@ -1051,7 +1183,7 @@ def decide(document_id):
         if bill["status"] != "NEEDS_REVIEW":
             abort(409, "This document already has a decision.")
         bill["status"] = choice
-        bill["decision"] = {"note": note, "time": utc_now()}
+        bill["decision"] = {"note": note, "time": utc_now(), "by": current_user()}
         store.save_bill(bill)
         store.add_history(document_id, choice, note)
     return redirect(url_for("bill_page", document_id=document_id))
@@ -1417,5 +1549,8 @@ def accuracy_points():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:  # for example:  python app.py add-user vasantha
+        manage_users(sys.argv[1:])
+        sys.exit()
     # 127.0.0.1 means only this computer can open the website. On EC2 we use HOST=0.0.0.0.
     app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "5000")), use_reloader=True)

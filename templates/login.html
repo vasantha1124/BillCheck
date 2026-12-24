@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block style %}
+<style>
+  .login { max-width: 400px; margin: 10vh auto 0; }
+  .login .brand { justify-content: center; padding: 0 0 18px; font-size: 22px; }
+  .login .brand svg { width: 34px; height: 34px; }
+  .login .card { padding: 28px; }
+  .login h1 { font-size: 28px; }
+  .login .card > p { margin: 6px 0 20px; }
+  .login form { display: grid; gap: 16px; }
+  .login .button { width: 100%; padding: 11px 18px; }
+  .message { border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; background: var(--bad-wash); color: var(--bad-text); }
+</style>
+{% endblock %}
+{% block content %}
+<div class="login">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3b6fe0"/><path d="M9 17l5 5 9-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    DocCheck
+  </div>
+  <section class="card">
+    <h1>Log in</h1>
+    <p class="soft">Only your group can upload, check and approve documents.</p>
+    {% if message %}<div class="message" role="alert">{{ message }}</div>{% endif %}
+    <form method="post" action="{{ url_for('login_submit') }}">
+      <input type="hidden" name="next" value="{{ next }}">
+      <div>
+        <label for="username">Username</label>
+        <input id="username" name="username" value="{{ username }}" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required {{ "" if username else "autofocus" }}>
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required {{ "autofocus" if username }}>
+      </div>
+      <button class="button">Log in</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
